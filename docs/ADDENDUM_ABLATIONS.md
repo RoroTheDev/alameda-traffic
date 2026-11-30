@@ -45,5 +45,31 @@ nearest segment is a poor measure of the traffic there. `analysis/explore_positi
 Reported for each: the volume coefficient (positive control passes if its 95% interval is above 0) and the pedestrian slope.
 This does not replace the confirmatory H1 result; it is reported beside it.
 
+## Analysis 3 (added 2026-11-30, before running): prediction ablations (`analysis/ablation_features.py`)
+Same framework as Analysis 1 (temporal holdout and spatial blocks, same metrics, paired street bootstrap 1,000 draws vs the full model).
+- **Feature groups dropped one at a time:**
+  - road design: lanes, intersections, signals, crossings, calming
+  - road class
+  - traffic volume
+  - destinations: schools, hospital, nursing homes, bus stops
+  - neighbourhood: density, jobs, CalEnviroScreen, equity area, commute shares, income, poverty
+  - ped/bike facility tags
+  - city
+- **Training window:** 3, 5 or 7 years (2020-22, 2018-22, 2016-22), same 2023-25 test. 2020-21 are COVID years, which matters most for the 3-year window.
+- **Shrinkage:** EB vs the same model without EB vs raw history (KSI and ped+bike KSI), from the full model.
+- **For comparison with FHWA-SA-16-037:** KSI captured by the top 100 and top 500 *segments* (count-based), beside our share-of-length metric.
+
+## Analysis 4 (added 2026-11-30, before running): allocation ablations (`analysis/ablation_allocation.py`)
+2022 split as in `allocate_bootstrap.py` (choices from data through 2022, scored on 2023-25, 2,000 street-resampled draws).
+Reported as the ratio of realised KSI avoided to "optimised on raw history".
+- **Shrinkage:** optimised on the model without EB (no own history) vs with EB.
+- **Relative treatment assumptions:** all three treatments share CRF 0.35, so scaling every CRF, or every cost, by the same factor
+  cannot change which streets are chosen (it only rescales the objective or acts like another budget). The informative test is
+  changing one treatment type relative to the others:
+  - road-diet CRF ×0.5 / ×1.5
+  - crossing CRFs ×0.5 / ×1.5
+  - road-diet cost ×0.5 / ×2
+- **Training window:** 3, 5 or 7 years of history for both EB and raw-history strategies.
+
 ## Data handling
 Volumes from the AlaCC Model stay in `data/restricted/`. Only aggregate metrics are written to `analysis/results/`.
