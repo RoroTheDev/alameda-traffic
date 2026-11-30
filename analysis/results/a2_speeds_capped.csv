@@ -1,0 +1,5 @@
+model,evaluation,metric,without_speed,with_speed,difference,ci_low,ci_high
+L2-penalised Poisson (post hoc),temporal,Poisson deviance (without - with; >0 means speed helps),1664.5337,1662.0639,2.4698,-10.961,15.1711
+L2-penalised Poisson (post hoc),temporal,share of KSI on top 5% of length (with - without; >0 means speed helps),0.1481,0.1412,-0.0068,-0.027,0.025
+L2-penalised Poisson (post hoc),spatial,Poisson deviance (without - with; >0 means speed helps),1742.7703,1740.8281,1.9422,-13.2684,15.3835
+L2-penalised Poisson (post hoc),spatial,share of KSI on top 5% of length (with - without; >0 means speed helps),0.1162,0.1185,0.0023,-0.0165,0.0347
