@@ -13,13 +13,32 @@ import logging
 
 import numpy as np
 import pandas as pd
-import analysis.sm_compat as sm  # was statsmodels.api; see sm_compat.py
+import scipy.sparse as sp
+from scipy.optimize import Bounds, LinearConstraint, milp
 
+import analysis.sm_compat as sm  # was statsmodels.api; see sm_compat.py
 import analysis.allocate as A
 import analysis.model as M
 
 log = logging.getLogger("analysis.ablation_allocation")
 DRAWS = 2000
+TIME_LIMITS = (600, 1800)   # seconds; allocate.solve uses 120 and silently returns "fund nothing" if no plan is found
+
+
+def solve(c: pd.DataFrame, budget: float, objective: str):
+    """Same knapsack as allocate.solve (no equity floor), but never silently empty: retry with a longer limit, else stop."""
+    n = len(c)
+    seg = pd.factorize(c.row)[0]
+    A_ = sp.vstack([sp.csr_matrix(c.cost.values[None, :]),
+                    sp.csr_matrix((np.ones(n), (seg, np.arange(n))), shape=(seg.max() + 1, n))]).tocsr()
+    lo, hi = [-np.inf] * (seg.max() + 2), [budget] + [1.0] * (seg.max() + 1)
+    for tl in TIME_LIMITS:
+        res = milp(c=-c[objective].values, constraints=LinearConstraint(A_, lo, hi), integrality=np.ones(n), bounds=Bounds(0, 1),
+                   options={"time_limit": tl, "mip_rel_gap": 1e-4})
+        if res.x is not None:
+            return np.round(res.x).astype(bool), int(res.status), float(getattr(res, "mip_gap", np.nan))
+        log.warning("no plan found within %ss (status %s: %s); retrying", tl, res.status, res.message)
+    raise RuntimeError(f"knapsack found no plan at budget {budget:,.0f} within {TIME_LIMITS[-1]}s")
 BASE_T = copy.deepcopy(A.TREATMENTS)
 SCENARIOS = {
     "base": {},
@@ -69,7 +88,9 @@ def run(s, scenario, mods, window, rng):
     W = np.vstack([np.bincount(rng.integers(0, n_cl, n_cl), minlength=n_cl)[cc].astype(float) for _ in range(DRAWS)])
     rows = []
     for B in A.BUDGETS:
-        sel = {k: A.solve(c, B, "ksi_avoided").astype(float) for k, c in cands.items()}
+        sol = {k: solve(c, B, "ksi_avoided") for k, c in cands.items()}
+        sel = {k: v[0].astype(float) for k, v in sol.items()}
+        solver = "; ".join(f"{k.split(': ')[1]}: status {v[1]}, gap {v[2]:.1e}" for k, v in sol.items())
         point = {k: float((v * val).sum()) for k, v in sel.items()}
         draws = {k: W @ (v * val) for k, v in sel.items()}
         base = draws["optimised: raw past crashes"]
@@ -81,12 +102,14 @@ def run(s, scenario, mods, window, rng):
                              realised_ksi_avoided_per_yr=round(point[k], 3),
                              raw_history_ksi_avoided_per_yr=round(point["optimised: raw past crashes"], 3),
                              ratio_vs_raw_history=round(point[k] / point["optimised: raw past crashes"], 3),
-                             ci_low=round(lo, 3), ci_high=round(hi, 3), eb_treatment_mix=str(mix)))
+                             ci_low=round(lo, 3), ci_high=round(hi, 3), eb_treatment_mix=str(mix), solver=solver))
         r = draws["optimised: model (EB)"] / np.where(draws["optimised: model, no EB"] > 0, draws["optimised: model, no EB"], np.nan)
         lo, hi = np.nanpercentile(r, [2.5, 97.5])
         rows.append(dict(scenario=scenario, window=window, budget=B, strategy="EB / no EB",
-                         ratio_vs_raw_history=np.nan, eb_over_noeb=round(point["optimised: model (EB)"] / point["optimised: model, no EB"], 3),
-                         ci_low=round(lo, 3), ci_high=round(hi, 3)))
+                         ratio_vs_raw_history=np.nan,
+                         eb_over_noeb=round(point["optimised: model (EB)"] / point["optimised: model, no EB"], 3)
+                         if point["optimised: model, no EB"] > 0 else np.nan,
+                         ci_low=round(lo, 3), ci_high=round(hi, 3), solver=solver))
         log.info("%s | %s | $%.0fM done", scenario, window, B / 1e6)
     return rows
 
@@ -96,12 +119,15 @@ def main():
     rng = np.random.default_rng(0)
     rows = []
     s = M.load()
+    out = M.RESULTS / "ablation_allocation.csv"
     for sc, mods in SCENARIOS.items():
         rows += run(s, sc, mods, "7 yr (2016-22)", rng)
+        pd.DataFrame(rows).to_csv(out, index=False)          # saved after every scenario
     orig = (M.TRAIN, M.TR_Y)
     for w, win in list(WINDOWS.items())[1:]:
         M.TRAIN, M.TR_Y = win, win[1] - win[0] + 1
         rows += run(M.load(), "base", {}, w, rng)
+        pd.DataFrame(rows).to_csv(out, index=False)
     M.TRAIN, M.TR_Y = orig
     A.TREATMENTS = BASE_T
     res = pd.DataFrame(rows)
