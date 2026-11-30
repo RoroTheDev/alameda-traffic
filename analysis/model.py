@@ -30,7 +30,7 @@ import warnings
 
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
+import analysis.sm_compat as sm  # was statsmodels.api; see sm_compat.py
 import geopandas as gpd
 from scipy.stats import spearmanr
 from sklearn.ensemble import HistGradientBoostingRegressor

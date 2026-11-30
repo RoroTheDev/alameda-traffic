@@ -13,7 +13,7 @@ import logging
 
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
+import analysis.sm_compat as sm  # was statsmodels.api; see sm_compat.py
 
 import analysis.allocate as A
 import analysis.model as M

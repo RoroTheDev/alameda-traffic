@@ -35,7 +35,7 @@ import logging
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
-import statsmodels.api as sm
+import analysis.sm_compat as sm  # was statsmodels.api; see sm_compat.py
 from scipy.optimize import Bounds, LinearConstraint, milp
 
 from alameda_traffic.config import PROCESSED, REPO_ROOT, RESTRICTED
