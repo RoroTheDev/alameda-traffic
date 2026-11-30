@@ -1,0 +1,397 @@
+family,variant,evaluation,outcome,method,top5pct_length,top10pct_length,spearman,top100_segments,top500_segments,poisson_deviance
+feature groups,full,temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,full,temporal,inj,GLM + city,0.313,0.478,0.482,0.053,0.179,26339.2
+feature groups,full,temporal,inj,GBM + city,0.35,0.513,0.495,0.072,0.226,23361.5
+feature groups,full,temporal,inj,EB (GLM + city),0.443,0.614,0.515,0.091,0.286,
+feature groups,full,temporal,inj,EB (GBM + city),0.445,0.619,0.518,0.09,0.288,
+feature groups,full,temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,full,temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,full,temporal,ksi,GLM + city,0.308,0.473,0.218,0.042,0.186,5300.9
+feature groups,full,temporal,ksi,GBM + city,0.313,0.477,0.221,0.062,0.184,5192.8
+feature groups,full,temporal,ksi,EB (GLM + city),0.343,0.511,0.221,0.085,0.228,
+feature groups,full,temporal,ksi,EB (GBM + city),0.356,0.506,0.224,0.071,0.224,
+feature groups,full,temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,full,temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,full,temporal,pb,GLM + city,0.355,0.537,0.156,0.067,0.228,6693.0
+feature groups,full,temporal,pb,GBM + city,0.363,0.562,0.16,0.075,0.259,6621.3
+feature groups,full,temporal,pb,EB (GLM + city),0.453,0.603,0.16,0.113,0.303,
+feature groups,full,temporal,pb,EB (GBM + city),0.441,0.601,0.163,0.111,0.307,
+feature groups,full,temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,full,spatial + temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,full,spatial + temporal,inj,GLM + city,0.301,0.466,0.479,0.05,0.167,27163.7
+feature groups,full,spatial + temporal,inj,GBM + city,0.299,0.472,0.485,0.036,0.167,26477.2
+feature groups,full,spatial + temporal,inj,EB (GLM + city),0.441,0.614,0.513,0.091,0.286,
+feature groups,full,spatial + temporal,inj,EB (GBM + city),0.442,0.617,0.516,0.092,0.288,
+feature groups,full,spatial + temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,full,spatial + temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,full,spatial + temporal,ksi,GLM + city,0.299,0.462,0.216,0.045,0.161,5378.4
+feature groups,full,spatial + temporal,ksi,GBM + city,0.27,0.443,0.217,0.039,0.152,5370.7
+feature groups,full,spatial + temporal,ksi,EB (GLM + city),0.329,0.508,0.22,0.087,0.211,
+feature groups,full,spatial + temporal,ksi,EB (GBM + city),0.335,0.486,0.222,0.08,0.225,
+feature groups,full,spatial + temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,full,spatial + temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,full,spatial + temporal,pb,GLM + city,0.322,0.501,0.156,0.063,0.221,6552.3
+feature groups,full,spatial + temporal,pb,GBM + city,0.303,0.528,0.158,0.054,0.188,6458.4
+feature groups,full,spatial + temporal,pb,EB (GLM + city),0.449,0.589,0.161,0.117,0.313,
+feature groups,full,spatial + temporal,pb,EB (GBM + city),0.449,0.597,0.162,0.109,0.307,
+feature groups,full,spatial + temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop road design,temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop road design,temporal,inj,GLM + city,0.31,0.465,0.473,0.042,0.164,27576.6
+feature groups,drop road design,temporal,inj,GBM + city,0.343,0.503,0.484,0.07,0.203,24205.8
+feature groups,drop road design,temporal,inj,EB (GLM + city),0.442,0.616,0.511,0.09,0.281,
+feature groups,drop road design,temporal,inj,EB (GBM + city),0.443,0.616,0.512,0.089,0.278,
+feature groups,drop road design,temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop road design,temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop road design,temporal,ksi,GLM + city,0.306,0.48,0.215,0.04,0.159,5362.7
+feature groups,drop road design,temporal,ksi,GBM + city,0.304,0.466,0.218,0.055,0.174,5254.2
+feature groups,drop road design,temporal,ksi,EB (GLM + city),0.346,0.503,0.219,0.081,0.222,
+feature groups,drop road design,temporal,ksi,EB (GBM + city),0.343,0.497,0.221,0.082,0.21,
+feature groups,drop road design,temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop road design,temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop road design,temporal,pb,GLM + city,0.34,0.501,0.153,0.05,0.207,6736.2
+feature groups,drop road design,temporal,pb,GBM + city,0.349,0.537,0.157,0.086,0.234,6650.9
+feature groups,drop road design,temporal,pb,EB (GLM + city),0.455,0.593,0.158,0.102,0.294,
+feature groups,drop road design,temporal,pb,EB (GBM + city),0.434,0.603,0.16,0.102,0.288,
+feature groups,drop road design,temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop road design,spatial + temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop road design,spatial + temporal,inj,GLM + city,0.293,0.448,0.469,0.034,0.154,28420.8
+feature groups,drop road design,spatial + temporal,inj,GBM + city,0.293,0.448,0.472,0.026,0.142,27894.2
+feature groups,drop road design,spatial + temporal,inj,EB (GLM + city),0.442,0.615,0.509,0.091,0.282,
+feature groups,drop road design,spatial + temporal,inj,EB (GBM + city),0.441,0.617,0.51,0.092,0.284,
+feature groups,drop road design,spatial + temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop road design,spatial + temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop road design,spatial + temporal,ksi,GLM + city,0.301,0.463,0.213,0.027,0.136,5444.2
+feature groups,drop road design,spatial + temporal,ksi,GBM + city,0.272,0.441,0.215,0.035,0.144,5423.8
+feature groups,drop road design,spatial + temporal,ksi,EB (GLM + city),0.336,0.501,0.218,0.075,0.207,
+feature groups,drop road design,spatial + temporal,ksi,EB (GBM + city),0.333,0.489,0.22,0.082,0.202,
+feature groups,drop road design,spatial + temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop road design,spatial + temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop road design,spatial + temporal,pb,GLM + city,0.33,0.48,0.153,0.044,0.207,6543.8
+feature groups,drop road design,spatial + temporal,pb,GBM + city,0.303,0.507,0.155,0.05,0.173,6410.7
+feature groups,drop road design,spatial + temporal,pb,EB (GLM + city),0.449,0.597,0.159,0.106,0.294,
+feature groups,drop road design,spatial + temporal,pb,EB (GBM + city),0.449,0.599,0.16,0.102,0.294,
+feature groups,drop road design,spatial + temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop road class,temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop road class,temporal,inj,GLM + city,0.307,0.467,0.479,0.052,0.178,27082.0
+feature groups,drop road class,temporal,inj,GBM + city,0.337,0.504,0.491,0.068,0.214,24166.1
+feature groups,drop road class,temporal,inj,EB (GLM + city),0.442,0.615,0.514,0.094,0.28,
+feature groups,drop road class,temporal,inj,EB (GBM + city),0.445,0.618,0.517,0.089,0.283,
+feature groups,drop road class,temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop road class,temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop road class,temporal,ksi,GLM + city,0.284,0.451,0.217,0.056,0.188,5332.0
+feature groups,drop road class,temporal,ksi,GBM + city,0.322,0.469,0.22,0.059,0.197,5195.1
+feature groups,drop road class,temporal,ksi,EB (GLM + city),0.354,0.493,0.221,0.085,0.229,
+feature groups,drop road class,temporal,ksi,EB (GBM + city),0.342,0.501,0.223,0.081,0.228,
+feature groups,drop road class,temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop road class,temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop road class,temporal,pb,GLM + city,0.342,0.541,0.156,0.067,0.232,6690.5
+feature groups,drop road class,temporal,pb,GBM + city,0.37,0.557,0.16,0.088,0.242,6619.6
+feature groups,drop road class,temporal,pb,EB (GLM + city),0.459,0.599,0.16,0.113,0.309,
+feature groups,drop road class,temporal,pb,EB (GBM + city),0.441,0.599,0.163,0.111,0.307,
+feature groups,drop road class,temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop road class,spatial + temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop road class,spatial + temporal,inj,GLM + city,0.294,0.452,0.475,0.048,0.167,27950.3
+feature groups,drop road class,spatial + temporal,inj,GBM + city,0.286,0.462,0.482,0.037,0.166,26848.2
+feature groups,drop road class,spatial + temporal,inj,EB (GLM + city),0.442,0.614,0.513,0.093,0.282,
+feature groups,drop road class,spatial + temporal,inj,EB (GBM + city),0.443,0.617,0.516,0.09,0.286,
+feature groups,drop road class,spatial + temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop road class,spatial + temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop road class,spatial + temporal,ksi,GLM + city,0.274,0.447,0.215,0.043,0.176,5421.5
+feature groups,drop road class,spatial + temporal,ksi,GBM + city,0.265,0.438,0.216,0.043,0.144,5407.3
+feature groups,drop road class,spatial + temporal,ksi,EB (GLM + city),0.349,0.486,0.219,0.086,0.222,
+feature groups,drop road class,spatial + temporal,ksi,EB (GBM + city),0.326,0.48,0.221,0.083,0.22,
+feature groups,drop road class,spatial + temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop road class,spatial + temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop road class,spatial + temporal,pb,GLM + city,0.322,0.52,0.155,0.065,0.223,6597.1
+feature groups,drop road class,spatial + temporal,pb,GBM + city,0.322,0.516,0.157,0.056,0.194,6404.7
+feature groups,drop road class,spatial + temporal,pb,EB (GLM + city),0.453,0.601,0.16,0.115,0.305,
+feature groups,drop road class,spatial + temporal,pb,EB (GBM + city),0.451,0.595,0.162,0.115,0.305,
+feature groups,drop road class,spatial + temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop traffic volume,temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop traffic volume,temporal,inj,GLM + city,0.318,0.48,0.482,0.05,0.178,26399.8
+feature groups,drop traffic volume,temporal,inj,GBM + city,0.349,0.513,0.493,0.068,0.219,23619.8
+feature groups,drop traffic volume,temporal,inj,EB (GLM + city),0.443,0.615,0.514,0.091,0.285,
+feature groups,drop traffic volume,temporal,inj,EB (GBM + city),0.444,0.618,0.517,0.089,0.285,
+feature groups,drop traffic volume,temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop traffic volume,temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop traffic volume,temporal,ksi,GLM + city,0.302,0.477,0.217,0.045,0.188,5315.7
+feature groups,drop traffic volume,temporal,ksi,GBM + city,0.318,0.481,0.221,0.071,0.196,5190.2
+feature groups,drop traffic volume,temporal,ksi,EB (GLM + city),0.341,0.508,0.221,0.085,0.23,
+feature groups,drop traffic volume,temporal,ksi,EB (GBM + city),0.346,0.5,0.223,0.085,0.227,
+feature groups,drop traffic volume,temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop traffic volume,temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop traffic volume,temporal,pb,GLM + city,0.338,0.524,0.156,0.061,0.223,6703.5
+feature groups,drop traffic volume,temporal,pb,GBM + city,0.37,0.539,0.159,0.084,0.24,6630.2
+feature groups,drop traffic volume,temporal,pb,EB (GLM + city),0.451,0.597,0.16,0.104,0.301,
+feature groups,drop traffic volume,temporal,pb,EB (GBM + city),0.436,0.595,0.162,0.113,0.303,
+feature groups,drop traffic volume,temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop traffic volume,spatial + temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop traffic volume,spatial + temporal,inj,GLM + city,0.3,0.465,0.478,0.048,0.17,27213.7
+feature groups,drop traffic volume,spatial + temporal,inj,GBM + city,0.292,0.475,0.484,0.042,0.165,26526.1
+feature groups,drop traffic volume,spatial + temporal,inj,EB (GLM + city),0.442,0.614,0.513,0.091,0.286,
+feature groups,drop traffic volume,spatial + temporal,inj,EB (GBM + city),0.442,0.617,0.516,0.091,0.29,
+feature groups,drop traffic volume,spatial + temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop traffic volume,spatial + temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop traffic volume,spatial + temporal,ksi,GLM + city,0.29,0.457,0.216,0.044,0.17,5385.1
+feature groups,drop traffic volume,spatial + temporal,ksi,GBM + city,0.281,0.438,0.217,0.033,0.153,5393.5
+feature groups,drop traffic volume,spatial + temporal,ksi,EB (GLM + city),0.329,0.505,0.22,0.087,0.213,
+feature groups,drop traffic volume,spatial + temporal,ksi,EB (GBM + city),0.324,0.492,0.221,0.088,0.232,
+feature groups,drop traffic volume,spatial + temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop traffic volume,spatial + temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop traffic volume,spatial + temporal,pb,GLM + city,0.322,0.499,0.155,0.058,0.213,6586.9
+feature groups,drop traffic volume,spatial + temporal,pb,GBM + city,0.307,0.528,0.157,0.052,0.196,6436.3
+feature groups,drop traffic volume,spatial + temporal,pb,EB (GLM + city),0.451,0.587,0.16,0.115,0.309,
+feature groups,drop traffic volume,spatial + temporal,pb,EB (GBM + city),0.453,0.599,0.162,0.104,0.307,
+feature groups,drop traffic volume,spatial + temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop destinations,temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop destinations,temporal,inj,GLM + city,0.31,0.474,0.482,0.051,0.18,26533.1
+feature groups,drop destinations,temporal,inj,GBM + city,0.355,0.522,0.496,0.073,0.233,23030.0
+feature groups,drop destinations,temporal,inj,EB (GLM + city),0.442,0.615,0.515,0.092,0.285,
+feature groups,drop destinations,temporal,inj,EB (GBM + city),0.444,0.619,0.519,0.091,0.284,
+feature groups,drop destinations,temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop destinations,temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop destinations,temporal,ksi,GLM + city,0.292,0.477,0.218,0.046,0.186,5305.2
+feature groups,drop destinations,temporal,ksi,GBM + city,0.33,0.476,0.221,0.062,0.184,5199.5
+feature groups,drop destinations,temporal,ksi,EB (GLM + city),0.348,0.508,0.221,0.089,0.229,
+feature groups,drop destinations,temporal,ksi,EB (GBM + city),0.353,0.507,0.224,0.078,0.22,
+feature groups,drop destinations,temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop destinations,temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop destinations,temporal,pb,GLM + city,0.34,0.522,0.156,0.065,0.215,6702.1
+feature groups,drop destinations,temporal,pb,GBM + city,0.378,0.553,0.16,0.077,0.251,6613.5
+feature groups,drop destinations,temporal,pb,EB (GLM + city),0.453,0.601,0.161,0.109,0.307,
+feature groups,drop destinations,temporal,pb,EB (GBM + city),0.449,0.595,0.163,0.1,0.309,
+feature groups,drop destinations,temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop destinations,spatial + temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop destinations,spatial + temporal,inj,GLM + city,0.299,0.457,0.478,0.054,0.172,27375.0
+feature groups,drop destinations,spatial + temporal,inj,GBM + city,0.295,0.475,0.485,0.038,0.168,26387.2
+feature groups,drop destinations,spatial + temporal,inj,EB (GLM + city),0.441,0.614,0.513,0.092,0.286,
+feature groups,drop destinations,spatial + temporal,inj,EB (GBM + city),0.443,0.619,0.516,0.092,0.289,
+feature groups,drop destinations,spatial + temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop destinations,spatial + temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop destinations,spatial + temporal,ksi,GLM + city,0.288,0.456,0.216,0.04,0.161,5386.0
+feature groups,drop destinations,spatial + temporal,ksi,GBM + city,0.264,0.46,0.218,0.04,0.153,5358.4
+feature groups,drop destinations,spatial + temporal,ksi,EB (GLM + city),0.334,0.511,0.22,0.088,0.214,
+feature groups,drop destinations,spatial + temporal,ksi,EB (GBM + city),0.336,0.485,0.222,0.076,0.22,
+feature groups,drop destinations,spatial + temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop destinations,spatial + temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop destinations,spatial + temporal,pb,GLM + city,0.332,0.499,0.156,0.056,0.211,6552.6
+feature groups,drop destinations,spatial + temporal,pb,GBM + city,0.328,0.505,0.158,0.052,0.196,6419.4
+feature groups,drop destinations,spatial + temporal,pb,EB (GLM + city),0.451,0.582,0.161,0.109,0.309,
+feature groups,drop destinations,spatial + temporal,pb,EB (GBM + city),0.453,0.601,0.163,0.104,0.313,
+feature groups,drop destinations,spatial + temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop neighbourhood,temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop neighbourhood,temporal,inj,GLM + city,0.287,0.472,0.477,0.041,0.169,27482.2
+feature groups,drop neighbourhood,temporal,inj,GBM + city,0.327,0.495,0.489,0.067,0.208,24842.0
+feature groups,drop neighbourhood,temporal,inj,EB (GLM + city),0.444,0.615,0.513,0.09,0.288,
+feature groups,drop neighbourhood,temporal,inj,EB (GBM + city),0.445,0.618,0.517,0.091,0.286,
+feature groups,drop neighbourhood,temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop neighbourhood,temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop neighbourhood,temporal,ksi,GLM + city,0.293,0.459,0.215,0.029,0.174,5404.3
+feature groups,drop neighbourhood,temporal,ksi,GBM + city,0.307,0.456,0.22,0.058,0.179,5257.4
+feature groups,drop neighbourhood,temporal,ksi,EB (GLM + city),0.341,0.49,0.219,0.078,0.233,
+feature groups,drop neighbourhood,temporal,ksi,EB (GBM + city),0.339,0.505,0.223,0.08,0.225,
+feature groups,drop neighbourhood,temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop neighbourhood,temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop neighbourhood,temporal,pb,GLM + city,0.33,0.497,0.155,0.05,0.217,6737.9
+feature groups,drop neighbourhood,temporal,pb,GBM + city,0.355,0.539,0.158,0.079,0.205,6684.0
+feature groups,drop neighbourhood,temporal,pb,EB (GLM + city),0.453,0.605,0.161,0.117,0.307,
+feature groups,drop neighbourhood,temporal,pb,EB (GBM + city),0.441,0.599,0.162,0.113,0.307,
+feature groups,drop neighbourhood,temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop neighbourhood,spatial + temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop neighbourhood,spatial + temporal,inj,GLM + city,0.275,0.448,0.472,0.03,0.157,28694.7
+feature groups,drop neighbourhood,spatial + temporal,inj,GBM + city,0.28,0.459,0.48,0.026,0.146,27794.9
+feature groups,drop neighbourhood,spatial + temporal,inj,EB (GLM + city),0.442,0.614,0.512,0.091,0.29,
+feature groups,drop neighbourhood,spatial + temporal,inj,EB (GBM + city),0.443,0.616,0.515,0.091,0.29,
+feature groups,drop neighbourhood,spatial + temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop neighbourhood,spatial + temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop neighbourhood,spatial + temporal,ksi,GLM + city,0.278,0.438,0.214,0.028,0.158,5467.3
+feature groups,drop neighbourhood,spatial + temporal,ksi,GBM + city,0.259,0.421,0.215,0.026,0.151,5444.5
+feature groups,drop neighbourhood,spatial + temporal,ksi,EB (GLM + city),0.336,0.489,0.218,0.087,0.221,
+feature groups,drop neighbourhood,spatial + temporal,ksi,EB (GBM + city),0.33,0.475,0.221,0.08,0.212,
+feature groups,drop neighbourhood,spatial + temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop neighbourhood,spatial + temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop neighbourhood,spatial + temporal,pb,GLM + city,0.328,0.476,0.155,0.031,0.203,6644.2
+feature groups,drop neighbourhood,spatial + temporal,pb,GBM + city,0.307,0.507,0.156,0.048,0.169,6303.4
+feature groups,drop neighbourhood,spatial + temporal,pb,EB (GLM + city),0.459,0.593,0.161,0.113,0.307,
+feature groups,drop neighbourhood,spatial + temporal,pb,EB (GBM + city),0.436,0.597,0.162,0.109,0.311,
+feature groups,drop neighbourhood,spatial + temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop ped/bike facility tags,temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop ped/bike facility tags,temporal,inj,GLM + city,0.309,0.48,0.482,0.052,0.176,26421.7
+feature groups,drop ped/bike facility tags,temporal,inj,GBM + city,0.351,0.517,0.495,0.071,0.227,23231.4
+feature groups,drop ped/bike facility tags,temporal,inj,EB (GLM + city),0.442,0.616,0.515,0.092,0.283,
+feature groups,drop ped/bike facility tags,temporal,inj,EB (GBM + city),0.444,0.619,0.518,0.091,0.288,
+feature groups,drop ped/bike facility tags,temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop ped/bike facility tags,temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop ped/bike facility tags,temporal,ksi,GLM + city,0.305,0.475,0.218,0.054,0.183,5311.4
+feature groups,drop ped/bike facility tags,temporal,ksi,GBM + city,0.311,0.478,0.221,0.062,0.189,5183.9
+feature groups,drop ped/bike facility tags,temporal,ksi,EB (GLM + city),0.345,0.503,0.221,0.085,0.223,
+feature groups,drop ped/bike facility tags,temporal,ksi,EB (GBM + city),0.355,0.502,0.224,0.076,0.226,
+feature groups,drop ped/bike facility tags,temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop ped/bike facility tags,temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop ped/bike facility tags,temporal,pb,GLM + city,0.34,0.522,0.156,0.061,0.215,6703.2
+feature groups,drop ped/bike facility tags,temporal,pb,GBM + city,0.372,0.549,0.16,0.084,0.259,6610.3
+feature groups,drop ped/bike facility tags,temporal,pb,EB (GLM + city),0.457,0.599,0.161,0.117,0.299,
+feature groups,drop ped/bike facility tags,temporal,pb,EB (GBM + city),0.441,0.599,0.163,0.111,0.307,
+feature groups,drop ped/bike facility tags,temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop ped/bike facility tags,spatial + temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop ped/bike facility tags,spatial + temporal,inj,GLM + city,0.299,0.466,0.479,0.049,0.17,27180.0
+feature groups,drop ped/bike facility tags,spatial + temporal,inj,GBM + city,0.296,0.475,0.485,0.034,0.169,26530.3
+feature groups,drop ped/bike facility tags,spatial + temporal,inj,EB (GLM + city),0.443,0.614,0.514,0.092,0.285,
+feature groups,drop ped/bike facility tags,spatial + temporal,inj,EB (GBM + city),0.442,0.616,0.516,0.093,0.29,
+feature groups,drop ped/bike facility tags,spatial + temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop ped/bike facility tags,spatial + temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop ped/bike facility tags,spatial + temporal,ksi,GLM + city,0.289,0.458,0.216,0.045,0.157,5384.3
+feature groups,drop ped/bike facility tags,spatial + temporal,ksi,GBM + city,0.271,0.442,0.218,0.042,0.158,5371.6
+feature groups,drop ped/bike facility tags,spatial + temporal,ksi,EB (GLM + city),0.329,0.502,0.22,0.086,0.216,
+feature groups,drop ped/bike facility tags,spatial + temporal,ksi,EB (GBM + city),0.334,0.484,0.222,0.075,0.225,
+feature groups,drop ped/bike facility tags,spatial + temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop ped/bike facility tags,spatial + temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop ped/bike facility tags,spatial + temporal,pb,GLM + city,0.328,0.499,0.156,0.061,0.207,6538.8
+feature groups,drop ped/bike facility tags,spatial + temporal,pb,GBM + city,0.299,0.522,0.158,0.061,0.19,6460.3
+feature groups,drop ped/bike facility tags,spatial + temporal,pb,EB (GLM + city),0.451,0.593,0.161,0.115,0.305,
+feature groups,drop ped/bike facility tags,spatial + temporal,pb,EB (GBM + city),0.449,0.595,0.162,0.109,0.313,
+feature groups,drop ped/bike facility tags,spatial + temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop city,temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop city,temporal,inj,GLM + city,0.305,0.475,0.482,0.047,0.178,26647.0
+feature groups,drop city,temporal,inj,GBM + city,0.35,0.516,0.494,0.074,0.226,23336.2
+feature groups,drop city,temporal,inj,EB (GLM + city),0.442,0.617,0.515,0.092,0.286,
+feature groups,drop city,temporal,inj,EB (GBM + city),0.443,0.619,0.518,0.091,0.288,
+feature groups,drop city,temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop city,temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop city,temporal,ksi,GLM + city,0.284,0.441,0.217,0.049,0.159,5357.7
+feature groups,drop city,temporal,ksi,GBM + city,0.323,0.473,0.222,0.066,0.2,5170.3
+feature groups,drop city,temporal,ksi,EB (GLM + city),0.34,0.503,0.222,0.077,0.224,
+feature groups,drop city,temporal,ksi,EB (GBM + city),0.341,0.506,0.224,0.079,0.224,
+feature groups,drop city,temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop city,temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop city,temporal,pb,GLM + city,0.336,0.526,0.156,0.065,0.2,6711.0
+feature groups,drop city,temporal,pb,GBM + city,0.367,0.562,0.16,0.086,0.263,6608.1
+feature groups,drop city,temporal,pb,EB (GLM + city),0.453,0.597,0.16,0.106,0.305,
+feature groups,drop city,temporal,pb,EB (GBM + city),0.434,0.599,0.163,0.111,0.311,
+feature groups,drop city,temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+feature groups,drop city,spatial + temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+feature groups,drop city,spatial + temporal,inj,GLM + city,0.293,0.469,0.48,0.048,0.166,27144.1
+feature groups,drop city,spatial + temporal,inj,GBM + city,0.299,0.476,0.485,0.034,0.17,26442.2
+feature groups,drop city,spatial + temporal,inj,EB (GLM + city),0.442,0.616,0.514,0.093,0.285,
+feature groups,drop city,spatial + temporal,inj,EB (GBM + city),0.443,0.618,0.516,0.092,0.289,
+feature groups,drop city,spatial + temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+feature groups,drop city,spatial + temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+feature groups,drop city,spatial + temporal,ksi,GLM + city,0.258,0.428,0.215,0.042,0.135,5448.1
+feature groups,drop city,spatial + temporal,ksi,GBM + city,0.261,0.442,0.217,0.047,0.156,5398.1
+feature groups,drop city,spatial + temporal,ksi,EB (GLM + city),0.326,0.499,0.22,0.075,0.211,
+feature groups,drop city,spatial + temporal,ksi,EB (GBM + city),0.332,0.492,0.222,0.083,0.224,
+feature groups,drop city,spatial + temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+feature groups,drop city,spatial + temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+feature groups,drop city,spatial + temporal,pb,GLM + city,0.317,0.518,0.155,0.061,0.196,6687.2
+feature groups,drop city,spatial + temporal,pb,GBM + city,0.309,0.539,0.158,0.056,0.19,6465.5
+feature groups,drop city,spatial + temporal,pb,EB (GLM + city),0.453,0.597,0.16,0.111,0.303,
+feature groups,drop city,spatial + temporal,pb,EB (GBM + city),0.449,0.599,0.162,0.109,0.309,
+feature groups,drop city,spatial + temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+training window,7 yr (2016-22),temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+training window,7 yr (2016-22),temporal,inj,GLM + city,0.313,0.478,0.482,0.053,0.179,26339.2
+training window,7 yr (2016-22),temporal,inj,GBM + city,0.35,0.513,0.495,0.072,0.226,23361.5
+training window,7 yr (2016-22),temporal,inj,EB (GLM + city),0.443,0.614,0.515,0.091,0.286,
+training window,7 yr (2016-22),temporal,inj,EB (GBM + city),0.445,0.619,0.518,0.09,0.288,
+training window,7 yr (2016-22),temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+training window,7 yr (2016-22),temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+training window,7 yr (2016-22),temporal,ksi,GLM + city,0.308,0.473,0.218,0.042,0.186,5300.9
+training window,7 yr (2016-22),temporal,ksi,GBM + city,0.313,0.477,0.221,0.062,0.184,5192.8
+training window,7 yr (2016-22),temporal,ksi,EB (GLM + city),0.343,0.511,0.221,0.085,0.228,
+training window,7 yr (2016-22),temporal,ksi,EB (GBM + city),0.356,0.506,0.224,0.071,0.224,
+training window,7 yr (2016-22),temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+training window,7 yr (2016-22),temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+training window,7 yr (2016-22),temporal,pb,GLM + city,0.355,0.537,0.156,0.067,0.228,6693.0
+training window,7 yr (2016-22),temporal,pb,GBM + city,0.363,0.562,0.16,0.075,0.259,6621.3
+training window,7 yr (2016-22),temporal,pb,EB (GLM + city),0.453,0.603,0.16,0.113,0.303,
+training window,7 yr (2016-22),temporal,pb,EB (GBM + city),0.441,0.601,0.163,0.111,0.307,
+training window,7 yr (2016-22),temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+training window,7 yr (2016-22),spatial + temporal,inj,history (own past crashes),0.442,0.615,0.588,0.032,0.229,
+training window,7 yr (2016-22),spatial + temporal,inj,GLM + city,0.301,0.466,0.479,0.05,0.167,27163.7
+training window,7 yr (2016-22),spatial + temporal,inj,GBM + city,0.299,0.472,0.485,0.036,0.167,26477.2
+training window,7 yr (2016-22),spatial + temporal,inj,EB (GLM + city),0.441,0.614,0.513,0.091,0.286,
+training window,7 yr (2016-22),spatial + temporal,inj,EB (GBM + city),0.442,0.617,0.516,0.092,0.288,
+training window,7 yr (2016-22),spatial + temporal,inj,road class only,0.177,0.436,0.426,0.071,0.151,
+training window,7 yr (2016-22),spatial + temporal,ksi,history (own past crashes),0.28,0.508,0.247,0.045,0.176,
+training window,7 yr (2016-22),spatial + temporal,ksi,GLM + city,0.299,0.462,0.216,0.045,0.161,5378.4
+training window,7 yr (2016-22),spatial + temporal,ksi,GBM + city,0.27,0.443,0.217,0.039,0.152,5370.7
+training window,7 yr (2016-22),spatial + temporal,ksi,EB (GLM + city),0.329,0.508,0.22,0.087,0.211,
+training window,7 yr (2016-22),spatial + temporal,ksi,EB (GBM + city),0.335,0.486,0.222,0.08,0.225,
+training window,7 yr (2016-22),spatial + temporal,ksi,road class only,0.177,0.429,0.193,0.07,0.146,
+training window,7 yr (2016-22),spatial + temporal,pb,history (own past crashes),0.426,0.555,0.222,0.033,0.253,
+training window,7 yr (2016-22),spatial + temporal,pb,GLM + city,0.322,0.501,0.156,0.063,0.221,6552.3
+training window,7 yr (2016-22),spatial + temporal,pb,GBM + city,0.303,0.528,0.158,0.054,0.188,6458.4
+training window,7 yr (2016-22),spatial + temporal,pb,EB (GLM + city),0.449,0.589,0.161,0.117,0.313,
+training window,7 yr (2016-22),spatial + temporal,pb,EB (GBM + city),0.449,0.597,0.162,0.109,0.307,
+training window,7 yr (2016-22),spatial + temporal,pb,road class only,0.148,0.392,0.128,0.071,0.125,
+training window,5 yr (2018-22),temporal,inj,history (own past crashes),0.44,0.604,0.586,0.03,0.234,
+training window,5 yr (2018-22),temporal,inj,GLM + city,0.316,0.477,0.482,0.052,0.176,26320.7
+training window,5 yr (2018-22),temporal,inj,GBM + city,0.35,0.517,0.495,0.069,0.224,23256.4
+training window,5 yr (2018-22),temporal,inj,EB (GLM + city),0.441,0.61,0.511,0.094,0.287,
+training window,5 yr (2018-22),temporal,inj,EB (GBM + city),0.443,0.614,0.515,0.094,0.287,
+training window,5 yr (2018-22),temporal,inj,road class only,0.178,0.435,0.426,0.07,0.153,
+training window,5 yr (2018-22),temporal,ksi,history (own past crashes),0.288,0.537,0.238,0.046,0.16,
+training window,5 yr (2018-22),temporal,ksi,GLM + city,0.312,0.479,0.218,0.046,0.192,5296.6
+training window,5 yr (2018-22),temporal,ksi,GBM + city,0.312,0.478,0.221,0.058,0.199,5170.6
+training window,5 yr (2018-22),temporal,ksi,EB (GLM + city),0.35,0.506,0.221,0.074,0.23,
+training window,5 yr (2018-22),temporal,ksi,EB (GBM + city),0.365,0.5,0.223,0.082,0.226,
+training window,5 yr (2018-22),temporal,ksi,road class only,0.177,0.429,0.194,0.068,0.151,
+training window,5 yr (2018-22),temporal,pb,history (own past crashes),0.422,0.557,0.229,0.048,0.253,
+training window,5 yr (2018-22),temporal,pb,GLM + city,0.355,0.532,0.156,0.071,0.228,6274.2
+training window,5 yr (2018-22),temporal,pb,GBM + city,0.365,0.549,0.159,0.079,0.242,6217.0
+training window,5 yr (2018-22),temporal,pb,EB (GLM + city),0.449,0.603,0.161,0.104,0.309,
+training window,5 yr (2018-22),temporal,pb,EB (GBM + city),0.436,0.599,0.163,0.106,0.311,
+training window,5 yr (2018-22),temporal,pb,road class only,0.148,0.399,0.129,0.067,0.127,
+training window,5 yr (2018-22),spatial + temporal,inj,history (own past crashes),0.44,0.604,0.586,0.03,0.234,
+training window,5 yr (2018-22),spatial + temporal,inj,GLM + city,0.302,0.467,0.479,0.051,0.166,27140.4
+training window,5 yr (2018-22),spatial + temporal,inj,GBM + city,0.295,0.471,0.485,0.035,0.17,26489.3
+training window,5 yr (2018-22),spatial + temporal,inj,EB (GLM + city),0.441,0.609,0.51,0.094,0.288,
+training window,5 yr (2018-22),spatial + temporal,inj,EB (GBM + city),0.44,0.612,0.513,0.093,0.29,
+training window,5 yr (2018-22),spatial + temporal,inj,road class only,0.178,0.435,0.426,0.07,0.153,
+training window,5 yr (2018-22),spatial + temporal,ksi,history (own past crashes),0.288,0.537,0.238,0.046,0.16,
+training window,5 yr (2018-22),spatial + temporal,ksi,GLM + city,0.298,0.448,0.213,0.048,0.174,5524.0
+training window,5 yr (2018-22),spatial + temporal,ksi,GBM + city,0.274,0.444,0.217,0.053,0.154,5389.6
+training window,5 yr (2018-22),spatial + temporal,ksi,EB (GLM + city),0.341,0.5,0.217,0.071,0.214,
+training window,5 yr (2018-22),spatial + temporal,ksi,EB (GBM + city),0.316,0.479,0.222,0.083,0.208,
+training window,5 yr (2018-22),spatial + temporal,ksi,road class only,0.177,0.429,0.194,0.068,0.151,
+training window,5 yr (2018-22),spatial + temporal,pb,history (own past crashes),0.422,0.557,0.229,0.048,0.253,
+training window,5 yr (2018-22),spatial + temporal,pb,GLM + city,0.328,0.505,0.156,0.058,0.219,6176.3
+training window,5 yr (2018-22),spatial + temporal,pb,GBM + city,0.309,0.528,0.158,0.067,0.19,6128.3
+training window,5 yr (2018-22),spatial + temporal,pb,EB (GLM + city),0.443,0.603,0.161,0.104,0.313,
+training window,5 yr (2018-22),spatial + temporal,pb,EB (GBM + city),0.415,0.578,0.162,0.109,0.311,
+training window,5 yr (2018-22),spatial + temporal,pb,road class only,0.148,0.399,0.129,0.067,0.127,
+training window,3 yr (2020-22),temporal,inj,history (own past crashes),0.428,0.582,0.562,0.041,0.232,
+training window,3 yr (2020-22),temporal,inj,GLM + city,0.312,0.477,0.482,0.054,0.175,26458.7
+training window,3 yr (2020-22),temporal,inj,GBM + city,0.341,0.508,0.493,0.072,0.218,23695.5
+training window,3 yr (2020-22),temporal,inj,EB (GLM + city),0.43,0.595,0.504,0.098,0.278,
+training window,3 yr (2020-22),temporal,inj,EB (GBM + city),0.436,0.598,0.51,0.094,0.285,
+training window,3 yr (2020-22),temporal,inj,road class only,0.177,0.431,0.426,0.068,0.152,
+training window,3 yr (2020-22),temporal,ksi,history (own past crashes),0.34,0.534,0.212,0.045,0.159,
+training window,3 yr (2020-22),temporal,ksi,GLM + city,0.299,0.465,0.217,0.049,0.176,5343.0
+training window,3 yr (2020-22),temporal,ksi,GBM + city,0.306,0.462,0.22,0.048,0.186,5253.1
+training window,3 yr (2020-22),temporal,ksi,EB (GLM + city),0.327,0.488,0.219,0.072,0.212,
+training window,3 yr (2020-22),temporal,ksi,EB (GBM + city),0.318,0.486,0.221,0.066,0.21,
+training window,3 yr (2020-22),temporal,ksi,road class only,0.175,0.425,0.193,0.066,0.143,
+training window,3 yr (2020-22),temporal,pb,history (own past crashes),0.357,0.566,0.214,0.05,0.221,
+training window,3 yr (2020-22),temporal,pb,GLM + city,0.347,0.514,0.156,0.069,0.221,5668.6
+training window,3 yr (2020-22),temporal,pb,GBM + city,0.372,0.551,0.159,0.081,0.228,5616.8
+training window,3 yr (2020-22),temporal,pb,EB (GLM + city),0.411,0.57,0.159,0.086,0.286,
+training window,3 yr (2020-22),temporal,pb,EB (GBM + city),0.409,0.572,0.162,0.092,0.294,
+training window,3 yr (2020-22),temporal,pb,road class only,0.146,0.401,0.129,0.065,0.123,
+training window,3 yr (2020-22),spatial + temporal,inj,history (own past crashes),0.428,0.582,0.562,0.041,0.232,
+training window,3 yr (2020-22),spatial + temporal,inj,GLM + city,0.299,0.465,0.479,0.051,0.164,27217.1
+training window,3 yr (2020-22),spatial + temporal,inj,GBM + city,0.297,0.468,0.485,0.042,0.166,26686.5
+training window,3 yr (2020-22),spatial + temporal,inj,EB (GLM + city),0.429,0.59,0.502,0.098,0.279,
+training window,3 yr (2020-22),spatial + temporal,inj,EB (GBM + city),0.43,0.594,0.507,0.095,0.284,
+training window,3 yr (2020-22),spatial + temporal,inj,road class only,0.177,0.431,0.426,0.068,0.152,
+training window,3 yr (2020-22),spatial + temporal,ksi,history (own past crashes),0.34,0.534,0.212,0.045,0.159,
+training window,3 yr (2020-22),spatial + temporal,ksi,GLM + city,0.29,0.445,0.213,0.043,0.163,5559.8
+training window,3 yr (2020-22),spatial + temporal,ksi,GBM + city,0.257,0.436,0.216,0.038,0.133,5447.4
+training window,3 yr (2020-22),spatial + temporal,ksi,EB (GLM + city),0.313,0.469,0.216,0.071,0.198,
+training window,3 yr (2020-22),spatial + temporal,ksi,EB (GBM + city),0.31,0.452,0.22,0.068,0.188,
+training window,3 yr (2020-22),spatial + temporal,ksi,road class only,0.175,0.425,0.193,0.066,0.143,
+training window,3 yr (2020-22),spatial + temporal,pb,history (own past crashes),0.357,0.566,0.214,0.05,0.221,
+training window,3 yr (2020-22),spatial + temporal,pb,GLM + city,0.334,0.482,0.155,0.061,0.205,5558.6
+training window,3 yr (2020-22),spatial + temporal,pb,GBM + city,0.317,0.516,0.157,0.048,0.184,5464.8
+training window,3 yr (2020-22),spatial + temporal,pb,EB (GLM + city),0.397,0.564,0.159,0.084,0.284,
+training window,3 yr (2020-22),spatial + temporal,pb,EB (GBM + city),0.399,0.572,0.161,0.079,0.276,
+training window,3 yr (2020-22),spatial + temporal,pb,road class only,0.146,0.401,0.129,0.065,0.123,

@@ -1,0 +1,177 @@
+family,evaluation,outcome,method,A,B,metric,B_minus_A,ci_low,ci_high
+feature groups,temporal,ksi,EB (GBM + city),full,drop road design,captured top 5% of length,-0.0131,-0.028,0.002
+feature groups,temporal,ksi,EB (GBM + city),full,drop road design,captured top 10% of length,-0.0084,-0.0242,0.006
+feature groups,temporal,ksi,GBM + city,full,drop road design,captured top 5% of length,-0.0094,-0.024,0.0082
+feature groups,temporal,ksi,GBM + city,full,drop road design,captured top 10% of length,-0.0113,-0.0296,0.0066
+feature groups,temporal,pb,EB (GBM + city),full,drop road design,captured top 5% of length,-0.0063,-0.0234,0.0105
+feature groups,temporal,pb,EB (GBM + city),full,drop road design,captured top 10% of length,0.0021,-0.0158,0.0217
+feature groups,temporal,pb,GBM + city,full,drop road design,captured top 5% of length,-0.0146,-0.0388,0.0101
+feature groups,temporal,pb,GBM + city,full,drop road design,captured top 10% of length,-0.0251,-0.0509,0.002
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop road design,captured top 5% of length,-0.0019,-0.018,0.0136
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop road design,captured top 10% of length,0.0028,-0.0145,0.0189
+feature groups,spatial + temporal,ksi,GBM + city,full,drop road design,captured top 5% of length,0.0019,-0.0254,0.029
+feature groups,spatial + temporal,ksi,GBM + city,full,drop road design,captured top 10% of length,-0.0019,-0.0226,0.0178
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop road design,captured top 5% of length,0.0,-0.0191,0.0232
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop road design,captured top 10% of length,0.0021,-0.0167,0.0213
+feature groups,spatial + temporal,pb,GBM + city,full,drop road design,captured top 5% of length,0.0,-0.0253,0.0277
+feature groups,spatial + temporal,pb,GBM + city,full,drop road design,captured top 10% of length,-0.0209,-0.0576,0.0164
+feature groups,temporal,ksi,EB (GBM + city),full,drop road class,captured top 5% of length,-0.0141,-0.0295,-0.0009
+feature groups,temporal,ksi,EB (GBM + city),full,drop road class,captured top 10% of length,-0.0047,-0.018,0.0086
+feature groups,temporal,ksi,GBM + city,full,drop road class,captured top 5% of length,0.0084,-0.0061,0.0223
+feature groups,temporal,ksi,GBM + city,full,drop road class,captured top 10% of length,-0.0084,-0.0249,0.0098
+feature groups,temporal,pb,EB (GBM + city),full,drop road class,captured top 5% of length,0.0,-0.0111,0.01
+feature groups,temporal,pb,EB (GBM + city),full,drop road class,captured top 10% of length,-0.0021,-0.0113,0.0067
+feature groups,temporal,pb,GBM + city,full,drop road class,captured top 5% of length,0.0063,-0.0075,0.02
+feature groups,temporal,pb,GBM + city,full,drop road class,captured top 10% of length,-0.0042,-0.022,0.0124
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop road class,captured top 5% of length,-0.0094,-0.0236,0.0052
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop road class,captured top 10% of length,-0.0056,-0.0224,0.0103
+feature groups,spatial + temporal,ksi,GBM + city,full,drop road class,captured top 5% of length,-0.0047,-0.0208,0.0106
+feature groups,spatial + temporal,ksi,GBM + city,full,drop road class,captured top 10% of length,-0.0047,-0.0288,0.0215
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop road class,captured top 5% of length,0.0021,-0.0068,0.0113
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop road class,captured top 10% of length,-0.0021,-0.0136,0.0101
+feature groups,spatial + temporal,pb,GBM + city,full,drop road class,captured top 5% of length,0.0188,-0.0022,0.0421
+feature groups,spatial + temporal,pb,GBM + city,full,drop road class,captured top 10% of length,-0.0125,-0.0359,0.0108
+feature groups,temporal,ksi,EB (GBM + city),full,drop traffic volume,captured top 5% of length,-0.0103,-0.0245,0.0044
+feature groups,temporal,ksi,EB (GBM + city),full,drop traffic volume,captured top 10% of length,-0.0056,-0.0191,0.0078
+feature groups,temporal,ksi,GBM + city,full,drop traffic volume,captured top 5% of length,0.0047,-0.0117,0.0213
+feature groups,temporal,ksi,GBM + city,full,drop traffic volume,captured top 10% of length,0.0038,-0.0171,0.0242
+feature groups,temporal,pb,EB (GBM + city),full,drop traffic volume,captured top 5% of length,-0.0042,-0.0176,0.0082
+feature groups,temporal,pb,EB (GBM + city),full,drop traffic volume,captured top 10% of length,-0.0063,-0.0196,0.0063
+feature groups,temporal,pb,GBM + city,full,drop traffic volume,captured top 5% of length,0.0063,-0.0138,0.0243
+feature groups,temporal,pb,GBM + city,full,drop traffic volume,captured top 10% of length,-0.023,-0.0431,-0.0041
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop traffic volume,captured top 5% of length,-0.0113,-0.0241,0.0026
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop traffic volume,captured top 10% of length,0.0066,-0.01,0.0211
+feature groups,spatial + temporal,ksi,GBM + city,full,drop traffic volume,captured top 5% of length,0.0113,-0.0097,0.034
+feature groups,spatial + temporal,ksi,GBM + city,full,drop traffic volume,captured top 10% of length,-0.0047,-0.0248,0.0149
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop traffic volume,captured top 5% of length,0.0042,-0.0126,0.0237
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop traffic volume,captured top 10% of length,0.0021,-0.011,0.0156
+feature groups,spatial + temporal,pb,GBM + city,full,drop traffic volume,captured top 5% of length,0.0042,-0.0191,0.0275
+feature groups,spatial + temporal,pb,GBM + city,full,drop traffic volume,captured top 10% of length,0.0,-0.0291,0.0312
+feature groups,temporal,ksi,EB (GBM + city),full,drop destinations,captured top 5% of length,-0.0038,-0.0155,0.0077
+feature groups,temporal,ksi,EB (GBM + city),full,drop destinations,captured top 10% of length,0.0009,-0.008,0.0107
+feature groups,temporal,ksi,GBM + city,full,drop destinations,captured top 5% of length,0.0169,0.0009,0.0333
+feature groups,temporal,ksi,GBM + city,full,drop destinations,captured top 10% of length,-0.0019,-0.0159,0.0119
+feature groups,temporal,pb,EB (GBM + city),full,drop destinations,captured top 5% of length,0.0084,-0.0083,0.0253
+feature groups,temporal,pb,EB (GBM + city),full,drop destinations,captured top 10% of length,-0.0063,-0.0192,0.0068
+feature groups,temporal,pb,GBM + city,full,drop destinations,captured top 5% of length,0.0146,-0.0047,0.0352
+feature groups,temporal,pb,GBM + city,full,drop destinations,captured top 10% of length,-0.0084,-0.0312,0.012
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop destinations,captured top 5% of length,0.0009,-0.01,0.0136
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop destinations,captured top 10% of length,-0.0009,-0.0162,0.0133
+feature groups,spatial + temporal,ksi,GBM + city,full,drop destinations,captured top 5% of length,-0.0066,-0.0265,0.0129
+feature groups,spatial + temporal,ksi,GBM + city,full,drop destinations,captured top 10% of length,0.0169,-0.003,0.0363
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop destinations,captured top 5% of length,0.0042,-0.0087,0.017
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop destinations,captured top 10% of length,0.0042,-0.0103,0.0203
+feature groups,spatial + temporal,pb,GBM + city,full,drop destinations,captured top 5% of length,0.0251,0.0,0.0527
+feature groups,spatial + temporal,pb,GBM + city,full,drop destinations,captured top 10% of length,-0.023,-0.0478,0.0
+feature groups,temporal,ksi,EB (GBM + city),full,drop neighbourhood,captured top 5% of length,-0.0178,-0.033,-0.0019
+feature groups,temporal,ksi,EB (GBM + city),full,drop neighbourhood,captured top 10% of length,-0.0009,-0.0214,0.0191
+feature groups,temporal,ksi,GBM + city,full,drop neighbourhood,captured top 5% of length,-0.0066,-0.0313,0.0184
+feature groups,temporal,ksi,GBM + city,full,drop neighbourhood,captured top 10% of length,-0.0216,-0.0468,0.0049
+feature groups,temporal,pb,EB (GBM + city),full,drop neighbourhood,captured top 5% of length,0.0,-0.0157,0.0144
+feature groups,temporal,pb,EB (GBM + city),full,drop neighbourhood,captured top 10% of length,-0.0021,-0.0206,0.0157
+feature groups,temporal,pb,GBM + city,full,drop neighbourhood,captured top 5% of length,-0.0084,-0.0329,0.0164
+feature groups,temporal,pb,GBM + city,full,drop neighbourhood,captured top 10% of length,-0.023,-0.0475,0.0
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop neighbourhood,captured top 5% of length,-0.0047,-0.0271,0.0187
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop neighbourhood,captured top 10% of length,-0.0113,-0.0366,0.0113
+feature groups,spatial + temporal,ksi,GBM + city,full,drop neighbourhood,captured top 5% of length,-0.0113,-0.0401,0.0173
+feature groups,spatial + temporal,ksi,GBM + city,full,drop neighbourhood,captured top 10% of length,-0.0216,-0.0528,0.0111
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop neighbourhood,captured top 5% of length,-0.0125,-0.0327,0.0081
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop neighbourhood,captured top 10% of length,0.0,-0.0192,0.0197
+feature groups,spatial + temporal,pb,GBM + city,full,drop neighbourhood,captured top 5% of length,0.0042,-0.032,0.0462
+feature groups,spatial + temporal,pb,GBM + city,full,drop neighbourhood,captured top 10% of length,-0.0209,-0.0567,0.0134
+feature groups,temporal,ksi,EB (GBM + city),full,drop ped/bike facility tags,captured top 5% of length,-0.0019,-0.0118,0.0078
+feature groups,temporal,ksi,EB (GBM + city),full,drop ped/bike facility tags,captured top 10% of length,-0.0038,-0.0117,0.0035
+feature groups,temporal,ksi,GBM + city,full,drop ped/bike facility tags,captured top 5% of length,-0.0019,-0.0102,0.0077
+feature groups,temporal,ksi,GBM + city,full,drop ped/bike facility tags,captured top 10% of length,0.0009,-0.0123,0.0128
+feature groups,temporal,pb,EB (GBM + city),full,drop ped/bike facility tags,captured top 5% of length,0.0,-0.0127,0.0107
+feature groups,temporal,pb,EB (GBM + city),full,drop ped/bike facility tags,captured top 10% of length,-0.0021,-0.0129,0.0083
+feature groups,temporal,pb,GBM + city,full,drop ped/bike facility tags,captured top 5% of length,0.0084,-0.0136,0.0342
+feature groups,temporal,pb,GBM + city,full,drop ped/bike facility tags,captured top 10% of length,-0.0125,-0.0324,0.0042
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop ped/bike facility tags,captured top 5% of length,-0.0009,-0.0093,0.0075
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop ped/bike facility tags,captured top 10% of length,-0.0019,-0.0134,0.0083
+feature groups,spatial + temporal,ksi,GBM + city,full,drop ped/bike facility tags,captured top 5% of length,0.0009,-0.0128,0.0146
+feature groups,spatial + temporal,ksi,GBM + city,full,drop ped/bike facility tags,captured top 10% of length,-0.0009,-0.0126,0.0103
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop ped/bike facility tags,captured top 5% of length,0.0,-0.0083,0.0081
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop ped/bike facility tags,captured top 10% of length,-0.0021,-0.0095,0.0043
+feature groups,spatial + temporal,pb,GBM + city,full,drop ped/bike facility tags,captured top 5% of length,-0.0042,-0.0144,0.0047
+feature groups,spatial + temporal,pb,GBM + city,full,drop ped/bike facility tags,captured top 10% of length,-0.0063,-0.0239,0.0116
+feature groups,temporal,ksi,EB (GBM + city),full,drop city,captured top 5% of length,-0.015,-0.0286,-0.0034
+feature groups,temporal,ksi,EB (GBM + city),full,drop city,captured top 10% of length,0.0,-0.0107,0.0119
+feature groups,temporal,ksi,GBM + city,full,drop city,captured top 5% of length,0.0094,-0.0055,0.0254
+feature groups,temporal,ksi,GBM + city,full,drop city,captured top 10% of length,-0.0047,-0.0197,0.0087
+feature groups,temporal,pb,EB (GBM + city),full,drop city,captured top 5% of length,-0.0063,-0.017,0.002
+feature groups,temporal,pb,EB (GBM + city),full,drop city,captured top 10% of length,-0.0021,-0.0094,0.0045
+feature groups,temporal,pb,GBM + city,full,drop city,captured top 5% of length,0.0042,-0.0123,0.0208
+feature groups,temporal,pb,GBM + city,full,drop city,captured top 10% of length,0.0,-0.0131,0.014
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop city,captured top 5% of length,-0.0028,-0.0157,0.0106
+feature groups,spatial + temporal,ksi,EB (GBM + city),full,drop city,captured top 10% of length,0.0056,-0.007,0.0184
+feature groups,spatial + temporal,ksi,GBM + city,full,drop city,captured top 5% of length,-0.0094,-0.0274,0.0071
+feature groups,spatial + temporal,ksi,GBM + city,full,drop city,captured top 10% of length,-0.0009,-0.0181,0.0156
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop city,captured top 5% of length,0.0,-0.0075,0.0084
+feature groups,spatial + temporal,pb,EB (GBM + city),full,drop city,captured top 10% of length,0.0021,-0.0094,0.016
+feature groups,spatial + temporal,pb,GBM + city,full,drop city,captured top 5% of length,0.0063,-0.0064,0.0205
+feature groups,spatial + temporal,pb,GBM + city,full,drop city,captured top 10% of length,0.0104,-0.0079,0.03
+shrinkage,temporal,ksi,-,GBM + city,EB (GBM + city),captured top 5% of length,0.0432,0.0149,0.0743
+shrinkage,temporal,ksi,-,GBM + city,EB (GBM + city),captured top 10% of length,0.0281,0.0,0.0565
+shrinkage,temporal,ksi,-,history (own past crashes),EB (GBM + city),captured top 5% of length,0.076,0.0416,0.1075
+shrinkage,temporal,ksi,-,history (own past crashes),EB (GBM + city),captured top 10% of length,-0.0028,-0.0303,0.0225
+shrinkage,temporal,pb,-,GBM + city,EB (GBM + city),captured top 5% of length,0.0772,0.0335,0.122
+shrinkage,temporal,pb,-,GBM + city,EB (GBM + city),captured top 10% of length,0.0397,0.0065,0.0716
+shrinkage,temporal,pb,-,history (own past crashes),EB (GBM + city),captured top 5% of length,0.0146,-0.0168,0.0443
+shrinkage,temporal,pb,-,history (own past crashes),EB (GBM + city),captured top 10% of length,0.0459,0.0165,0.0729
+shrinkage,spatial + temporal,ksi,-,GBM + city,EB (GBM + city),captured top 5% of length,0.0647,0.0371,0.0952
+shrinkage,spatial + temporal,ksi,-,GBM + city,EB (GBM + city),captured top 10% of length,0.0432,0.0141,0.074
+shrinkage,spatial + temporal,ksi,-,history (own past crashes),EB (GBM + city),captured top 5% of length,0.0544,0.0237,0.0862
+shrinkage,spatial + temporal,ksi,-,history (own past crashes),EB (GBM + city),captured top 10% of length,-0.0225,-0.0492,0.0038
+shrinkage,spatial + temporal,pb,-,GBM + city,EB (GBM + city),captured top 5% of length,0.1461,0.0998,0.1903
+shrinkage,spatial + temporal,pb,-,GBM + city,EB (GBM + city),captured top 10% of length,0.0689,0.0332,0.1062
+shrinkage,spatial + temporal,pb,-,history (own past crashes),EB (GBM + city),captured top 5% of length,0.023,-0.0073,0.0498
+shrinkage,spatial + temporal,pb,-,history (own past crashes),EB (GBM + city),captured top 10% of length,0.0418,0.0116,0.0689
+training window,temporal,ksi,EB (GBM + city),7 yr (2016-22),5 yr (2018-22),captured top 5% of length,0.0084,-0.011,0.0284
+training window,temporal,ksi,EB (GBM + city),7 yr (2016-22),5 yr (2018-22),captured top 10% of length,-0.0056,-0.0256,0.0136
+training window,temporal,ksi,GBM + city,7 yr (2016-22),5 yr (2018-22),captured top 5% of length,-0.0009,-0.0181,0.0172
+training window,temporal,ksi,GBM + city,7 yr (2016-22),5 yr (2018-22),captured top 10% of length,0.0009,-0.0179,0.0199
+training window,temporal,ksi,history (own past crashes),7 yr (2016-22),5 yr (2018-22),captured top 5% of length,0.0075,-0.0174,0.0323
+training window,temporal,ksi,history (own past crashes),7 yr (2016-22),5 yr (2018-22),captured top 10% of length,0.0375,0.0196,0.0535
+training window,temporal,pb,EB (GBM + city),7 yr (2016-22),5 yr (2018-22),captured top 5% of length,-0.0042,-0.0316,0.0228
+training window,temporal,pb,EB (GBM + city),7 yr (2016-22),5 yr (2018-22),captured top 10% of length,-0.0021,-0.022,0.0195
+training window,temporal,pb,GBM + city,7 yr (2016-22),5 yr (2018-22),captured top 5% of length,0.0021,-0.0153,0.0205
+training window,temporal,pb,GBM + city,7 yr (2016-22),5 yr (2018-22),captured top 10% of length,-0.0125,-0.0285,0.002
+training window,temporal,pb,history (own past crashes),7 yr (2016-22),5 yr (2018-22),captured top 5% of length,-0.0042,-0.0332,0.0242
+training window,temporal,pb,history (own past crashes),7 yr (2016-22),5 yr (2018-22),captured top 10% of length,0.0021,-0.0257,0.0305
+training window,temporal,ksi,EB (GBM + city),7 yr (2016-22),3 yr (2020-22),captured top 5% of length,-0.0385,-0.0677,-0.0128
+training window,temporal,ksi,EB (GBM + city),7 yr (2016-22),3 yr (2020-22),captured top 10% of length,-0.0197,-0.0449,0.0033
+training window,temporal,ksi,GBM + city,7 yr (2016-22),3 yr (2020-22),captured top 5% of length,-0.0075,-0.0307,0.0148
+training window,temporal,ksi,GBM + city,7 yr (2016-22),3 yr (2020-22),captured top 10% of length,-0.0159,-0.0376,0.007
+training window,temporal,ksi,history (own past crashes),7 yr (2016-22),3 yr (2020-22),captured top 5% of length,0.0647,0.0329,0.0923
+training window,temporal,ksi,history (own past crashes),7 yr (2016-22),3 yr (2020-22),captured top 10% of length,0.0516,0.0285,0.0741
+training window,temporal,pb,EB (GBM + city),7 yr (2016-22),3 yr (2020-22),captured top 5% of length,-0.0313,-0.0682,0.0
+training window,temporal,pb,EB (GBM + city),7 yr (2016-22),3 yr (2020-22),captured top 10% of length,-0.0292,-0.0572,-0.004
+training window,temporal,pb,GBM + city,7 yr (2016-22),3 yr (2020-22),captured top 5% of length,0.0084,-0.0138,0.0332
+training window,temporal,pb,GBM + city,7 yr (2016-22),3 yr (2020-22),captured top 10% of length,-0.0104,-0.0356,0.015
+training window,temporal,pb,history (own past crashes),7 yr (2016-22),3 yr (2020-22),captured top 5% of length,-0.0689,-0.1116,-0.0238
+training window,temporal,pb,history (own past crashes),7 yr (2016-22),3 yr (2020-22),captured top 10% of length,-0.0042,-0.0445,0.0329
+training window,spatial + temporal,ksi,EB (GBM + city),7 yr (2016-22),5 yr (2018-22),captured top 5% of length,-0.0188,-0.0365,-0.0009
+training window,spatial + temporal,ksi,EB (GBM + city),7 yr (2016-22),5 yr (2018-22),captured top 10% of length,-0.0066,-0.0278,0.014
+training window,spatial + temporal,ksi,GBM + city,7 yr (2016-22),5 yr (2018-22),captured top 5% of length,0.0038,-0.0185,0.028
+training window,spatial + temporal,ksi,GBM + city,7 yr (2016-22),5 yr (2018-22),captured top 10% of length,0.0009,-0.0187,0.0213
+training window,spatial + temporal,ksi,history (own past crashes),7 yr (2016-22),5 yr (2018-22),captured top 5% of length,0.0075,-0.0174,0.0323
+training window,spatial + temporal,ksi,history (own past crashes),7 yr (2016-22),5 yr (2018-22),captured top 10% of length,0.0375,0.0196,0.0535
+training window,spatial + temporal,pb,EB (GBM + city),7 yr (2016-22),5 yr (2018-22),captured top 5% of length,-0.0334,-0.0558,-0.0102
+training window,spatial + temporal,pb,EB (GBM + city),7 yr (2016-22),5 yr (2018-22),captured top 10% of length,-0.0188,-0.0436,0.0049
+training window,spatial + temporal,pb,GBM + city,7 yr (2016-22),5 yr (2018-22),captured top 5% of length,0.0063,-0.0181,0.0325
+training window,spatial + temporal,pb,GBM + city,7 yr (2016-22),5 yr (2018-22),captured top 10% of length,0.0,-0.0192,0.0191
+training window,spatial + temporal,pb,history (own past crashes),7 yr (2016-22),5 yr (2018-22),captured top 5% of length,-0.0042,-0.0332,0.0242
+training window,spatial + temporal,pb,history (own past crashes),7 yr (2016-22),5 yr (2018-22),captured top 10% of length,0.0021,-0.0257,0.0305
+training window,spatial + temporal,ksi,EB (GBM + city),7 yr (2016-22),3 yr (2020-22),captured top 5% of length,-0.0253,-0.0527,-0.0017
+training window,spatial + temporal,ksi,EB (GBM + city),7 yr (2016-22),3 yr (2020-22),captured top 10% of length,-0.0338,-0.0628,-0.0071
+training window,spatial + temporal,ksi,GBM + city,7 yr (2016-22),3 yr (2020-22),captured top 5% of length,-0.0131,-0.041,0.0143
+training window,spatial + temporal,ksi,GBM + city,7 yr (2016-22),3 yr (2020-22),captured top 10% of length,-0.0066,-0.0338,0.0197
+training window,spatial + temporal,ksi,history (own past crashes),7 yr (2016-22),3 yr (2020-22),captured top 5% of length,0.0647,0.0329,0.0923
+training window,spatial + temporal,ksi,history (own past crashes),7 yr (2016-22),3 yr (2020-22),captured top 10% of length,0.0516,0.0285,0.0741
+training window,spatial + temporal,pb,EB (GBM + city),7 yr (2016-22),3 yr (2020-22),captured top 5% of length,-0.0501,-0.0854,-0.0152
+training window,spatial + temporal,pb,EB (GBM + city),7 yr (2016-22),3 yr (2020-22),captured top 10% of length,-0.0251,-0.0517,0.0042
+training window,spatial + temporal,pb,GBM + city,7 yr (2016-22),3 yr (2020-22),captured top 5% of length,0.0146,-0.0207,0.0447
+training window,spatial + temporal,pb,GBM + city,7 yr (2016-22),3 yr (2020-22),captured top 10% of length,-0.0125,-0.042,0.0156
+training window,spatial + temporal,pb,history (own past crashes),7 yr (2016-22),3 yr (2020-22),captured top 5% of length,-0.0689,-0.1116,-0.0238
+training window,spatial + temporal,pb,history (own past crashes),7 yr (2016-22),3 yr (2020-22),captured top 10% of length,-0.0042,-0.0445,0.0329
