@@ -27,7 +27,7 @@ import warnings
 import geopandas as gpd
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
+import analysis.sm_compat as sm  # was statsmodels.api; see sm_compat.py
 import statsmodels.formula.api as smf
 from sklearn.linear_model import RidgeCV
 from sklearn.model_selection import LeaveOneOut, cross_val_predict
