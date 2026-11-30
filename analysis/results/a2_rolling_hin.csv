@@ -1,0 +1,21 @@
+build,test,period,network,length_share,crashes,captured,captured_ci,reference,minus_reference,minus_reference_ci
+2016-2020,2021-2023,out of sample,segment ranking (HIN-style score),0.1111,430,0.57,"(0.505, 0.628)",corridor-smoothed (HIN-style score),0.023,"(-0.041, 0.095)"
+2016-2020,2021-2023,out of sample,corridor-smoothed (HIN-style score),0.1111,430,0.547,"(0.459, 0.624)",corridor-smoothed (HIN-style score),,
+2016-2020,2021-2023,out of sample,Empirical Bayes (expected crashes),0.1111,430,0.574,"(0.504, 0.639)",corridor-smoothed (HIN-style score),0.028,"(-0.032, 0.091)"
+2016-2020,2021-2023,in sample (build years),segment ranking (HIN-style score),0.1111,699,1.0,"(1.0, 1.0)",corridor-smoothed (HIN-style score),0.29,"(0.239, 0.35)"
+2016-2020,2021-2023,in sample (build years),corridor-smoothed (HIN-style score),0.1111,699,0.71,"(0.65, 0.761)",corridor-smoothed (HIN-style score),,
+2016-2020,2021-2023,in sample (build years),Empirical Bayes (expected crashes),0.1111,699,0.741,"(0.696, 0.783)",corridor-smoothed (HIN-style score),0.031,"(-0.014, 0.083)"
+2017-2021,2022-2024,out of sample,segment ranking (HIN-style score),0.1111,477,0.587,"(0.526, 0.647)",corridor-smoothed (HIN-style score),0.052,"(-0.008, 0.114)"
+2017-2021,2022-2024,out of sample,corridor-smoothed (HIN-style score),0.1111,477,0.535,"(0.453, 0.606)",corridor-smoothed (HIN-style score),,
+2017-2021,2022-2024,out of sample,Empirical Bayes (expected crashes),0.1111,477,0.585,"(0.519, 0.647)",corridor-smoothed (HIN-style score),0.05,"(-0.002, 0.106)"
+2017-2021,2022-2024,in sample (build years),segment ranking (HIN-style score),0.1111,686,1.0,"(1.0, 1.0)",corridor-smoothed (HIN-style score),0.289,"(0.237, 0.348)"
+2017-2021,2022-2024,in sample (build years),corridor-smoothed (HIN-style score),0.1111,686,0.711,"(0.652, 0.763)",corridor-smoothed (HIN-style score),,
+2017-2021,2022-2024,in sample (build years),Empirical Bayes (expected crashes),0.1111,686,0.752,"(0.707, 0.793)",corridor-smoothed (HIN-style score),0.041,"(-0.003, 0.09)"
+2018-2022,2023-2025,out of sample,segment ranking (HIN-style score),0.111,479,0.591,"(0.532, 0.649)",official 2024 HIN,0.061,"(0.013, 0.11)"
+2018-2022,2023-2025,out of sample,corridor-smoothed (HIN-style score),0.1111,479,0.551,"(0.475, 0.622)",official 2024 HIN,0.021,"(-0.045, 0.086)"
+2018-2022,2023-2025,out of sample,Empirical Bayes (expected crashes),0.1111,479,0.608,"(0.544, 0.667)",official 2024 HIN,0.077,"(0.024, 0.129)"
+2018-2022,2023-2025,out of sample,official 2024 HIN,0.111,479,0.53,"(0.462, 0.596)",official 2024 HIN,,
+2018-2022,2023-2025,in sample (build years),segment ranking (HIN-style score),0.111,694,1.0,"(1.0, 1.0)",official 2024 HIN,0.356,"(0.302, 0.414)"
+2018-2022,2023-2025,in sample (build years),corridor-smoothed (HIN-style score),0.1111,694,0.706,"(0.647, 0.759)",official 2024 HIN,0.062,"(-0.003, 0.123)"
+2018-2022,2023-2025,in sample (build years),Empirical Bayes (expected crashes),0.1111,694,0.731,"(0.683, 0.773)",official 2024 HIN,0.086,"(0.044, 0.128)"
+2018-2022,2023-2025,in sample (build years),official 2024 HIN,0.111,694,0.644,"(0.586, 0.698)",official 2024 HIN,,

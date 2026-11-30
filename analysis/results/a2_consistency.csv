@@ -1,0 +1,4 @@
+method,top_set_segments,method_consistency_overlap,mean_rank_difference,site_consistency_share_of_2020_22_KSI
+raw KSI history,1014,0.257,6273.6,0.257
+raw all-injury history,1242,0.543,4490.9,0.39
+Empirical Bayes (KSI),1123,0.625,951.3,0.312

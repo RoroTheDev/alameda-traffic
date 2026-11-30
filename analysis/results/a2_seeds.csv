@@ -1,0 +1,41 @@
+seed,outcome,method,top5,top10
+0,KSI crashes,GBM + city,0.313,0.477
+0,KSI crashes,EB (GBM + city),0.356,0.506
+0,ped+bike KSI,GBM + city,0.363,0.562
+0,ped+bike KSI,EB (GBM + city),0.441,0.601
+1,KSI crashes,GBM + city,0.319,0.473
+1,KSI crashes,EB (GBM + city),0.355,0.5
+1,ped+bike KSI,GBM + city,0.378,0.566
+1,ped+bike KSI,EB (GBM + city),0.451,0.601
+2,KSI crashes,GBM + city,0.323,0.468
+2,KSI crashes,EB (GBM + city),0.344,0.498
+2,ped+bike KSI,GBM + city,0.363,0.557
+2,ped+bike KSI,EB (GBM + city),0.445,0.597
+3,KSI crashes,GBM + city,0.315,0.477
+3,KSI crashes,EB (GBM + city),0.344,0.494
+3,ped+bike KSI,GBM + city,0.359,0.559
+3,ped+bike KSI,EB (GBM + city),0.436,0.603
+4,KSI crashes,GBM + city,0.327,0.47
+4,KSI crashes,EB (GBM + city),0.345,0.496
+4,ped+bike KSI,GBM + city,0.37,0.562
+4,ped+bike KSI,EB (GBM + city),0.447,0.601
+5,KSI crashes,GBM + city,0.326,0.477
+5,KSI crashes,EB (GBM + city),0.349,0.495
+5,ped+bike KSI,GBM + city,0.361,0.545
+5,ped+bike KSI,EB (GBM + city),0.447,0.599
+6,KSI crashes,GBM + city,0.327,0.467
+6,KSI crashes,EB (GBM + city),0.342,0.496
+6,ped+bike KSI,GBM + city,0.361,0.566
+6,ped+bike KSI,EB (GBM + city),0.443,0.593
+7,KSI crashes,GBM + city,0.323,0.458
+7,KSI crashes,EB (GBM + city),0.343,0.5
+7,ped+bike KSI,GBM + city,0.37,0.566
+7,ped+bike KSI,EB (GBM + city),0.447,0.589
+8,KSI crashes,GBM + city,0.324,0.47
+8,KSI crashes,EB (GBM + city),0.346,0.498
+8,ped+bike KSI,GBM + city,0.37,0.555
+8,ped+bike KSI,EB (GBM + city),0.451,0.601
+9,KSI crashes,GBM + city,0.321,0.477
+9,KSI crashes,EB (GBM + city),0.347,0.499
+9,ped+bike KSI,GBM + city,0.357,0.547
+9,ped+bike KSI,EB (GBM + city),0.438,0.599
