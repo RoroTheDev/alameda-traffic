@@ -68,5 +68,18 @@ HIN's own build years, scored on every later year available in TIMS (police data
 data). Inside Alameda County, city HINs with known build years are tested the same way first. This protocol is fixed here
 before any such data are downloaded or looked at.
 
+### T6a. Oakland specifics (added 2026-11-30 after downloading the public layers, before any test is run) (`analysis/a2_city_hin.py`)
+- Universe: our segments with place = Oakland. A segment is on a network if at least half of it lies within 20 m (as `network_test.py`).
+- **Oakland 2024 HIN (built on 2017-21):** ped + bike layers (union) for ped+bike KSI, multimodal layer for all-mode KSI. Tested on
+  2022-25 (2025 provisional; 2022-24 also reported). Equal-length baselines inside Oakland, all built on 2017-21: segment ranking by
+  the HIN-style score (10 per KSI, 5 per other injury crash, same road users as the outcome), the corridor-smoothed version, and EB
+  (GLM + city injury model of the same road users). In-sample (2017-21) capture also reported.
+- **Oakland 2018 HIN (built on 2012-16):** our crash data start in 2016, so no baseline from its own build years exists. Reported:
+  capture and lift (capture / length share) on 2017-25 and in three blocks (2017-19, 2020-22, 2023-25) to show change over time;
+  secondary, an equal-length history ranking built on 2016-18 (which has more recent data than the HIN had) and the 2018 HIN, both on 2019-25.
+- Descriptive: share of the 2018 HIN's length that is also on the 2024 HIN.
+- **Prediction:** the 2024 HIN lands near its corridor-smoothed history baseline and below the segment ranking, as with Alameda CTC's;
+  the 2018 HIN's capture falls across the three blocks.
+
 ## Data handling
 Restricted HIN/PSN and AlaCC Model data stay in `data/restricted/`; only aggregate results go to `analysis/results/`.
