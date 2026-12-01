@@ -1,0 +1,41 @@
+hin,outcome,period,years,network,length_share,crashes,captured,captured_ci,lift,reference,minus_reference,minus_reference_ci
+Oakland 2024 HIN,ped+bike,out of sample,2022-2025,official Oakland 2024 HIN,0.0792,204.0,0.412,"(0.252, 0.551)",5.2,official Oakland 2024 HIN,,
+Oakland 2024 HIN,ped+bike,out of sample,2022-2025,segment ranking (HIN-style score),0.0795,204.0,0.534,"(0.403, 0.658)",6.72,official Oakland 2024 HIN,0.123,"(0.042, 0.215)"
+Oakland 2024 HIN,ped+bike,out of sample,2022-2025,corridor-smoothed (HIN-style score),0.0794,204.0,0.446,"(0.279, 0.607)",5.62,official Oakland 2024 HIN,0.034,"(-0.068, 0.144)"
+Oakland 2024 HIN,ped+bike,out of sample,2022-2025,Empirical Bayes (expected injury crashes),0.0793,204.0,0.51,"(0.375, 0.622)",6.43,official Oakland 2024 HIN,0.098,"(0.004, 0.208)"
+Oakland 2024 HIN,ped+bike,"out of sample, final years only",2022-2024,official Oakland 2024 HIN,0.0792,162.0,0.401,"(0.241, 0.547)",5.07,official Oakland 2024 HIN,,
+Oakland 2024 HIN,ped+bike,"out of sample, final years only",2022-2024,segment ranking (HIN-style score),0.0795,162.0,0.531,"(0.401, 0.653)",6.68,official Oakland 2024 HIN,0.13,"(0.034, 0.238)"
+Oakland 2024 HIN,ped+bike,"out of sample, final years only",2022-2024,corridor-smoothed (HIN-style score),0.0794,162.0,0.432,"(0.27, 0.594)",5.44,official Oakland 2024 HIN,0.031,"(-0.085, 0.16)"
+Oakland 2024 HIN,ped+bike,"out of sample, final years only",2022-2024,Empirical Bayes (expected injury crashes),0.0793,162.0,0.506,"(0.371, 0.619)",6.38,official Oakland 2024 HIN,0.105,"(-0.014, 0.239)"
+Oakland 2024 HIN,ped+bike,in sample (build years),2017-2021,official Oakland 2024 HIN,0.0792,237.0,0.553,"(0.389, 0.669)",6.98,official Oakland 2024 HIN,,
+Oakland 2024 HIN,ped+bike,in sample (build years),2017-2021,segment ranking (HIN-style score),0.0795,237.0,0.755,"(0.657, 0.826)",9.5,official Oakland 2024 HIN,0.203,"(0.123, 0.308)"
+Oakland 2024 HIN,ped+bike,in sample (build years),2017-2021,corridor-smoothed (HIN-style score),0.0794,237.0,0.494,"(0.307, 0.646)",6.22,official Oakland 2024 HIN,-0.059,"(-0.176, 0.049)"
+Oakland 2024 HIN,ped+bike,in sample (build years),2017-2021,Empirical Bayes (expected injury crashes),0.0793,237.0,0.582,"(0.449, 0.681)",7.34,official Oakland 2024 HIN,0.03,"(-0.035, 0.109)"
+Oakland 2024 HIN,all modes,out of sample,2022-2025,official Oakland 2024 HIN,0.0924,440.0,0.432,"(0.286, 0.557)",4.67,official Oakland 2024 HIN,,
+Oakland 2024 HIN,all modes,out of sample,2022-2025,segment ranking (HIN-style score),0.0926,440.0,0.543,"(0.425, 0.641)",5.87,official Oakland 2024 HIN,0.111,"(0.046, 0.194)"
+Oakland 2024 HIN,all modes,out of sample,2022-2025,corridor-smoothed (HIN-style score),0.0927,440.0,0.427,"(0.254, 0.575)",4.61,official Oakland 2024 HIN,-0.005,"(-0.115, 0.106)"
+Oakland 2024 HIN,all modes,out of sample,2022-2025,Empirical Bayes (expected injury crashes),0.0925,440.0,0.534,"(0.42, 0.628)",5.77,official Oakland 2024 HIN,0.102,"(0.031, 0.187)"
+Oakland 2024 HIN,all modes,"out of sample, final years only",2022-2024,official Oakland 2024 HIN,0.0924,339.0,0.425,"(0.278, 0.55)",4.6,official Oakland 2024 HIN,,
+Oakland 2024 HIN,all modes,"out of sample, final years only",2022-2024,segment ranking (HIN-style score),0.0926,339.0,0.543,"(0.422, 0.643)",5.86,official Oakland 2024 HIN,0.118,"(0.053, 0.201)"
+Oakland 2024 HIN,all modes,"out of sample, final years only",2022-2024,corridor-smoothed (HIN-style score),0.0927,339.0,0.422,"(0.247, 0.57)",4.55,official Oakland 2024 HIN,-0.003,"(-0.109, 0.098)"
+Oakland 2024 HIN,all modes,"out of sample, final years only",2022-2024,Empirical Bayes (expected injury crashes),0.0925,339.0,0.534,"(0.416, 0.628)",5.77,official Oakland 2024 HIN,0.109,"(0.033, 0.199)"
+Oakland 2024 HIN,all modes,in sample (build years),2017-2021,official Oakland 2024 HIN,0.0924,545.0,0.49,"(0.35, 0.602)",5.3,official Oakland 2024 HIN,,
+Oakland 2024 HIN,all modes,in sample (build years),2017-2021,segment ranking (HIN-style score),0.0926,545.0,0.633,"(0.535, 0.708)",6.84,official Oakland 2024 HIN,0.143,"(0.078, 0.228)"
+Oakland 2024 HIN,all modes,in sample (build years),2017-2021,corridor-smoothed (HIN-style score),0.0927,545.0,0.464,"(0.297, 0.599)",5.01,official Oakland 2024 HIN,-0.026,"(-0.122, 0.063)"
+Oakland 2024 HIN,all modes,in sample (build years),2017-2021,Empirical Bayes (expected injury crashes),0.0925,545.0,0.571,"(0.459, 0.653)",6.17,official Oakland 2024 HIN,0.081,"(0.024, 0.151)"
+Oakland 2018 HIN,ped+bike,2017-25,2017-2025,official Oakland 2018 HIN,0.0707,441.0,0.392,"(0.244, 0.532)",5.55,official Oakland 2018 HIN,,
+Oakland 2018 HIN,ped+bike,block 1,2017-2019,official Oakland 2018 HIN,0.0707,151.0,0.338,"(0.18, 0.485)",4.77,official Oakland 2018 HIN,,
+Oakland 2018 HIN,ped+bike,block 2,2020-2022,official Oakland 2018 HIN,0.0707,142.0,0.408,"(0.226, 0.563)",5.77,official Oakland 2018 HIN,,
+Oakland 2018 HIN,ped+bike,block 3,2023-2025,official Oakland 2018 HIN,0.0707,148.0,0.432,"(0.271, 0.582)",6.11,official Oakland 2018 HIN,,
+Oakland 2018 HIN,ped+bike,secondary: vs 2016-18 history,2019-2025,official Oakland 2018 HIN,0.0707,335.0,0.418,"(0.263, 0.557)",5.91,official Oakland 2018 HIN,,
+Oakland 2018 HIN,ped+bike,secondary: vs 2016-18 history,2019-2025,history ranking built on 2016-18 (more recent data),0.0709,335.0,0.472,"(0.349, 0.578)",6.65,official Oakland 2018 HIN,0.054,"(-0.01, 0.128)"
+Oakland 2018 HIN,ped+bike,secondary: vs 2016-18 history,2019-2025,corridor-smoothed history 2016-18,0.0708,335.0,0.388,"(0.208, 0.56)",5.48,official Oakland 2018 HIN,-0.03,"(-0.131, 0.08)"
+Oakland 2018 vs 2024,ped+bike,descriptive,,share of 2018 HIN length also on 2024 HIN,,,0.643,,,,,
+Oakland 2018 HIN,all modes,2017-25,2017-2025,official Oakland 2018 HIN,0.0877,985.0,0.396,"(0.265, 0.522)",4.52,official Oakland 2018 HIN,,
+Oakland 2018 HIN,all modes,block 1,2017-2019,official Oakland 2018 HIN,0.0877,333.0,0.336,"(0.207, 0.456)",3.84,official Oakland 2018 HIN,,
+Oakland 2018 HIN,all modes,block 2,2020-2022,official Oakland 2018 HIN,0.0877,324.0,0.41,"(0.254, 0.551)",4.68,official Oakland 2018 HIN,,
+Oakland 2018 HIN,all modes,block 3,2023-2025,official Oakland 2018 HIN,0.0877,328.0,0.442,"(0.301, 0.572)",5.04,official Oakland 2018 HIN,,
+Oakland 2018 HIN,all modes,secondary: vs 2016-18 history,2019-2025,official Oakland 2018 HIN,0.0877,772.0,0.417,"(0.282, 0.546)",4.76,official Oakland 2018 HIN,,
+Oakland 2018 HIN,all modes,secondary: vs 2016-18 history,2019-2025,history ranking built on 2016-18 (more recent data),0.0877,772.0,0.484,"(0.385, 0.567)",5.52,official Oakland 2018 HIN,0.067,"(-0.008, 0.149)"
+Oakland 2018 HIN,all modes,secondary: vs 2016-18 history,2019-2025,corridor-smoothed history 2016-18,0.0879,772.0,0.413,"(0.247, 0.562)",4.7,official Oakland 2018 HIN,-0.004,"(-0.102, 0.093)"
+Oakland 2018 vs 2024,all modes,descriptive,,share of 2018 HIN length also on 2024 HIN,,,0.651,,,,,
