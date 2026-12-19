@@ -54,3 +54,18 @@ The new equity plan promises 0.02% more than the old one, more than the 0.01% to
 did not report. The dollar-benefit row most likely has the same cause, but its objective was not saved. The bootstrap intervals already use the better equity plan.
 
 **Solver fallback:** no old row was an empty plan. In the new run one of the 72 plans, at $1M, stopped at the limit within 0.12% of the optimum; the log does not say which.
+
+# Second issue, found the same day: one constant used the test years
+
+**Written and committed before the check below is run.**
+
+Crossing treatments are valued as walking and biking injury crashes x the share of them that are KSI. That share (`PB_KSI_SHARE` in `analysis/allocate.py`, 0.1365) was
+computed from **all ten years**, so it includes the years plans are scored on. From the training years alone it would be 0.1202 (2016-20), 0.1254 (2016-21) and 0.1274 (2016-22), so
+the constant is 14%, 9% and 7% too high. It is in every budget analysis, including the registered one.
+
+- It is one countywide number, so it says nothing about which streets get later crashes. It makes every plan value crossings slightly too much compared with road diets, and it
+  is the same in every plan.
+- In the trend-netted promised-against-delivered ratios the number cancels, except through which options were chosen.
+- **Check:** `python -m analysis.a5_eb_all_injuries --train-share` repeats the four plans, three splits and four budgets with the training-years share. The registered run is not replaced; the
+  registered comparisons are shown beside it.
+- **Expectation:** no plan comparison moves by more than about 5%, and every conclusion about which plan is ahead at $15M and $50M stays.

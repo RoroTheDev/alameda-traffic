@@ -1,11 +1,13 @@
 """Addendum 5 (exploratory, design committed before running): Empirical Bayes applied to all injury crashes.
 
     python -m analysis.a5_eb_all_injuries
+    python -m analysis.a5_eb_all_injuries --train-share   # sensitivity, see docs/CORRECTION_2026-12-18.md; writes a5_plans_train_share.csv
 
 Output: analysis/results/a5_plans.csv, analysis/results/a5_screening.csv
 """
 from __future__ import annotations
 
+import argparse
 import logging
 
 import numpy as np
@@ -36,13 +38,15 @@ def draws(n_cl):
     return np.vstack([np.bincount(rng.integers(0, n_cl, n_cl), minlength=n_cl) for _ in range(DRAWS)]).astype(np.float32)
 
 
-def main():
+def main(train_share=False):
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", datefmt="%H:%M:%S")
     orig = (M.TRAIN, M.TR_Y, M.TEST, M.TE_Y)
     data, jobs = {}, {}
     for tr, te in SPLITS:
         M.TRAIN, M.TR_Y, M.TEST, M.TE_Y = tr, tr[1] - tr[0] + 1, te, te[1] - te[0] + 1
         s = M.load()
+        if train_share:                     # KSI share of ped+bike injuries from the training years only
+            A.PB_KSI_SHARE = s.pbksi_tr.sum() / s.pb_tr.sum()
         ex, elig = expectations(s), A.eligibility(s)
         ksi, inj, pb = (s[f"{o}_tr"].values / M.TR_Y for o in ("ksi", "inj", "pb"))
         share, ebk = ksi.sum() / inj.sum(), ex[STRATS["Empirical Bayes"]]
@@ -93,6 +97,10 @@ def main():
                                  new_over_plan=round(float(rel[0]), 3), new_over_plan_ci=ci(rel[1:]),
                                  delivered_over_promised=round(float(net[0]), 3), delivered_over_promised_ci=ci(net[1:])))
     out = pd.DataFrame(rows)
+    if train_share:
+        out.to_csv(M.RESULTS / "a5_plans_train_share.csv", index=False)
+        print(out.to_string(index=False))
+        return
     out.to_csv(M.RESULTS / "a5_plans.csv", index=False)
 
     old = pd.read_csv(M.RESULTS / "a4_plans.csv")
@@ -127,4 +135,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--train-share", action="store_true")
+    main(ap.parse_args().train_share)
