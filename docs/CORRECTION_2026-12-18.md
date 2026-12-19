@@ -35,3 +35,22 @@ that file used **30 m** flags. Checked on 2026-12-18: the saved flags equal a fr
    retries with longer limits and stops with an error. The Part A rerun shows whether that ever happened there.
 
 **Expectation:** every change is small (about a point or less in capture) and no conclusion changes. Reported either way.
+
+## Result of the reruns (2026-12-18)
+**The expectation held: no conclusion changed.**
+
+| Test | 30 m (before) | 20 m (now) |
+|---|---|---|
+| Official HIN, ped+bike KSI captured 2023-25 (T3) | 53.0% | 52.6% |
+| Segment ranking / EB minus the HIN, points (T3) | +6.1 / +7.7 | +6.3 / +7.3 |
+| PSN in the tail, KSI captured, against an equal-length model ranking (T2) | 28% vs 35% | 27.2% vs 34.0% |
+| PSN on streets with no KSI history, primary rate ratio | 1.49 (1.15-1.92) | 1.49 (1.16-1.93) |
+| EB plan / HIN-only plan at $15M, $50M | 1.15, 1.52 | 1.15, 1.53 |
+| EB plan / PSN-only plan at $15M, $50M | 1.38, 1.88 | 1.38, 1.88 |
+
+**The check on unaffected rows:** T2, T3 and the bootstrap changed only where the flags are used. In `allocation_results.csv`, 43 network rows changed and so did
+**2 of the other rows**, by 0.3% in realised KSI: the $15M plan with the equity floor (33.95 to 33.83) and the $50M dollar-benefit plan at doubled costs (43.75 to 43.63).
+The new equity plan promises 0.02% more than the old one, more than the 0.01% tolerance allows, so the old one had been cut off by the solver's 120 s limit, which the old code
+did not report. The dollar-benefit row most likely has the same cause, but its objective was not saved. The bootstrap intervals already use the better equity plan.
+
+**Solver fallback:** no old row was an empty plan. In the new run one of the 72 plans, at $1M, stopped at the limit within 0.12% of the optimum; the log does not say which.

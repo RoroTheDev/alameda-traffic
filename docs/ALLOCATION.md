@@ -1,9 +1,10 @@
 # Budget allocation: a demonstration, not a finding
 
-Reproduce: `python -m analysis.allocate` (about 10 minutes). Table: `analysis/results/allocation_results.csv`.
+Reproduce: `python -m analysis.allocate` (about 22 minutes on this computer). Table: `analysis/results/allocation_results.csv`.
 The 5M-dollar project list is local only (`data/processed/analysis/allocation_5M_train_only.csv`).
 
-**Updated on 2026-12-18.** (1) Rows restricted to the HIN or PSN now use the documented 20 m flags (`docs/CORRECTION_2026-12-18.md`); other rows are unchanged.
+**Updated on 2026-12-18.** (1) Rows restricted to the HIN or PSN now use the documented 20 m flags (`docs/CORRECTION_2026-12-18.md`); two other
+rows moved by 0.3% because an old plan had hit the solver's time limit, and the rest are unchanged.
 (2) "Raw" here means **serious (KSI) crashes only** for road diets. A plan that counts all injury crashes does better than that at every budget and better than the
 model at $1M and $5M, see `docs/ADDENDUM_4_ALL_INJURY_PLANS.md`.
 
