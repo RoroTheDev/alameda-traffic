@@ -1,5 +1,7 @@
 # Paper outline (working): where serious crashes concentrate in Alameda County, who bears them, and where money prevents the most
 
+**Superseded on 2026-12-18** by the manuscript draft, whose frame is where crash history works and where it fails. Kept as the record of Part A.
+
 Every number below is copied from a committed doc (linked) and carries that doc's caveats. Nothing here is new analysis.
 Status tags: **solid** (holds across checks), **moderate** (one design or one split), **weak/inconclusive**, **demo** (assumed inputs).
 
@@ -11,7 +13,7 @@ Status tags: **solid** (holds across checks), **moderate** (one design or one sp
 - Data contribution: coordinate audit shows the CCRS gap is by reporting agency (Oakland PD ~0% coords), fixed by TIMS geocodes ([COORDINATE_AUDIT.md](COORDINATE_AUDIT.md)); TIMS deaths exceed FARS by 9-11 in 2023-24 (unresolved).
 
 ## 2. Hot spots and vulnerable destinations (Part 2)
-- **Official networks vs history** - [NETWORK_TEST.md](NETWORK_TEST.md), [PSN_UNSEEN.md](PSN_UNSEEN.md) - moderate. HIN holds 52.6% of ped+bike KSI on 10.8% of length against 58.9% for simple crash history; PSN 35.9%; both beat a volume baseline. PSN on streets with no past serious crash: IRR 1.49 (1.15-1.92) unadjusted, ~1.17 and not significant with school/transit controls; inconclusive.
+- **Official networks vs history** - [NETWORK_TEST.md](NETWORK_TEST.md), [PSN_UNSEEN.md](PSN_UNSEEN.md) - moderate. HIN holds 52.6% of ped+bike KSI on 10.8% of length against 58.9% for simple crash history; PSN 35.9%; both beat a volume baseline. PSN on streets with no past serious crash: IRR 1.49 (1.16-1.93) adjusted for road class, volume, lanes and city, ~1.17 and not significant once school/transit/density/equity controls are added; inconclusive.
 - **Schools** - [SCHOOL_TEST.md](SCHOOL_TEST.md) - solid for burden. Child ped/bike commute-hour crashes near schools are 5.8x higher in session than summer; placebo hours 1.1-1.4x; commute-vs-placebo 4.8 (2.9-8.0); about 79% tied to the school day. Burden, not per-trip risk. Only one district calendar used.
 - **Hospitals and nursing homes** - [DESTINATIONS.md](DESTINATIONS.md) - moderate. No excess near hospitals once road traits are controlled (RR 0.99); nursing homes +19% injury crashes with no distance fade (area effect). So weight destinations by who is there, not by crash rates.
 
@@ -21,7 +23,7 @@ Status tags: **solid** (holds across checks), **moderate** (one design or one sp
 - Planned reading: published CMFs (Caltrans LRSM, CMF Clearinghouse) are the effect sizes; local data cannot yet confirm them.
 
 ## 4. Prediction (Part 4) - [MODEL_RESULTS.md](MODEL_RESULTS.md) - moderate
-- Road/exposure inputs beat road class alone: 31% vs 18% of KSI in the top 5% of length. Empirical Bayes beats raw history at the top 5% by 5-8 points; GBM ~ GLM. Severity (binary) AUC 0.557: severity given a crash is not predictable from these inputs.
+- Road/exposure inputs beat road class alone: 31% vs 18% of KSI in the top 5% of length. Empirical Bayes beats raw KSI history ranked per mile at the top 5% by 6-8 points, but not raw KSI history ranked by count with ties broken by all injury crashes ([Addendum 3](ADDENDUM_3_SHORT_SEGMENTS.md)); GBM ~ GLM. Severity (binary) AUC 0.557: severity given a crash is not predictable from these inputs.
 - Temporal holdout (train 2016-22, test 2023-25) plus 5 km spatial-block CV.
 
 ## 5. Allocation (Part 5) - [ALLOCATION.md](ALLOCATION.md) - demo

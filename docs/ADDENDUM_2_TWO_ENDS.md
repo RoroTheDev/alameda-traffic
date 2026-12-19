@@ -83,3 +83,20 @@ before any such data are downloaded or looked at.
 
 ## Data handling
 Restricted HIN/PSN and AlaCC Model data stay in `data/restricted/`; only aggregate results go to `analysis/results/`.
+
+## Results (added 2026-12-18; the designs above are unchanged)
+T2's PSN rows and T3 were rerun at the documented 20 m tolerance, see `docs/CORRECTION_2026-12-18.md`. Intervals are 95%.
+
+- **T1, top (`a2_top_plans.csv`, `a2_top_screening.csv`): prediction held.** Delivered / promised, trend-netted, at $1M, $5M, $15M, $50M: raw history
+  0.41, 0.53, 0.55, 0.62 with 7 years; 0.44, 0.49, 0.51, 0.55 with 5; 0.33, 0.37, 0.39, 0.41 with 3. EB 0.94, 0.98, 0.98, 0.97 with 7 years and
+  0.84 to 0.98 with 5 and 3. Top 1% of length: raw history 0.41 (7 years), 0.33 (5), 0.21 (3); EB 0.92, 0.94, 0.87.
+- **T2, tail (`a2_tail.csv`): prediction held only in part.** 59.3% of 2023-25 KSI (61.2% of ped+bike KSI) fell on segments with none in 2016-22, which are
+  94.7% of segments and 91.3% of length. Top 5% of the tail, all modes: all injury history 33.2%, GLM 25.0%, EB 24.2%, GBM 23.4%, road class 19.0%,
+  volume 13.4%. The model beats volume but is **not** clearly better than road class (GBM minus road class, 95% interval -1.6 to 10.0 points). For ped+bike it is
+  clearly better (33.1% against 15.0%). The PSN captures 27.2% on 7.7% of the tail's length; an equal-length model ranking 34.0%, as predicted.
+- **T3, middle (`a2_rolling_hin.csv`):** 2018-22 build, 2023-25 test: official HIN 52.6% (45.6 to 59.1) on 10.8% of length; corridor-smoothed +1.9 points
+  (-4.7 to 8.4); segment ranking +6.3 (1.4 to 11.2); EB +7.3 (1.8 to 12.6). Other windows: segment 56.3% and 58.1%, corridor 54.0% and 52.6%, EB 55.8% and 57.9%.
+- **T4 and T5 (`a2_consistency.csv`, `a2_seeds.csv`):** overlap of the top 5% between periods: EB 62.5%, all injury history 54.3%, raw KSI 25.7%. Spread over ten
+  seeds is 1.4 to 2.1 points, a little over the "under 2" predicted for ped+bike KSI.
+- **T6a, Oakland (`a2_oakland_hin.csv`): first prediction held, second failed.** 2024 HIN 41.2% on 7.9% of city length; corridor-smoothed +3.4 points (-6.8 to 14.4),
+  segment +12.3 (4.2 to 21.5), EB +9.8 (0.4 to 20.8). The 2018 HIN was predicted to fade; its capture **rose**: 33.8%, 40.8%, 43.2%.

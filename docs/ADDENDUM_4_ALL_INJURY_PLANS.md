@@ -20,3 +20,24 @@ advice is "count all injuries", not "fit a model", and the registered H2a result
 
 **Prediction:** the all-injury plan beats the raw KSI plan at $15M and $50M in every split and comes within 10% of the EB plan there; the dollar-valued plan
 lands between the raw KSI plan and the all-injury plan. Reported whatever it shows.
+
+## Result (2026-12-18, after the design above was committed in 53cc615)
+All 48 plans solved to a gap of 0.01% or less. **Check passed:** EB / raw KSI reproduces every registered ratio (1.49 and 1.63; 1.29 and 1.42; 1.26 and
+1.32 at $15M and $50M), so the registered plans were true optima, which that run had not recorded.
+
+**Predictions held.** At $15M and $50M the all-injury plan beats the raw KSI plan in every split (1.29 to 1.51, every interval above 1) and is within 10% of EB; the
+dollar-valued plan lands between the two.
+
+**Not predicted, and it matters more:**
+1. **At small budgets the all-injury plan beats EB.** EB / all-injury is 0.68, 0.74, 0.79 at $1M and 0.76, 0.84, 0.90 at $5M (three splits); the interval is below 1 in
+   the two splits that were new for H2a, and reaches 1.00 and 1.02 in the third. They tie at $15M (0.96 to 0.99). EB is ahead at $50M (1.09, 1.06, 1.02; the last interval includes 1).
+2. **It also screens better.** All-injury history captures 39.9% of 2023-25 KSI in the top 5% of length against 34.3% for EB (+5.5 points, 2.0 to 9.0) and 56.8% against 51.1% at 10%.
+3. **EB keeps its promises better, but less perfectly than the 2022 split alone suggested.** Delivered / promised over the three splits: EB 0.78 to 0.98 (one interval,
+   $5M in the 2020 split, is below 1: 0.61 to 0.96); all-injury 0.74 to 0.94; raw KSI 0.36 to 0.62.
+4. **Against California's own way of valuing crashes** (all injuries, in dollars) EB gains 3% to 12% at $50M, nothing clear at $15M, and is behind or level at $1M and $5M.
+
+## What this changes
+- H2a stands as registered, but "raw history" there means **KSI-only** history. It must be described that way everywhere.
+- The cheapest fix for a short KSI record is to **count all injury crashes**. EB's remaining advantages are honest promises and large budgets.
+- It fits the rest: the official networks, which work, score other injuries too, and all-injury history was the best ranking of the tail (Addendum 2 T2).
+- **Not tested:** EB applied to all injury crashes, the one missing cell of {KSI only, all injuries} x {raw, EB}.
