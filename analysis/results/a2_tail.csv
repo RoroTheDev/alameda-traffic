@@ -14,7 +14,7 @@ ksi,all-injury history (raw),,,0.1,0.497,"(0.449, 0.544)","(0.053, 0.152)"
 ksi,road class only,,,0.1,0.354,"(0.303, 0.407)","(-0.096, 0.016)"
 ksi,HPMS traffic volume,,,0.1,0.269,"(0.218, 0.323)","(-0.195, -0.048)"
 ksi,random (= length share),,,0.1,0.1,,
-ksi,PSN (its tail length),,equal-length GBM ranking captures 0.345,0.08,0.277,"(0.226, 0.327)","(-0.124, -0.013)"
+ksi,PSN (its tail length),,equal-length GBM ranking captures 0.340,0.077,0.272,"(0.223, 0.322)","(-0.123, -0.015)"
 pb,(descriptive) share of later KSI on segments with no KSI in 2016-22,0.612,"tail = 94.7% of segments, 91.3% of length",,,,
 pb,GBM + city (model alone),,,0.05,0.331,"(0.266, 0.398)",
 pb,GLM + city (model alone),,,0.05,0.287,"(0.223, 0.349)","(-0.08, -0.01)"
@@ -30,4 +30,4 @@ pb,all-injury history (raw),,,0.1,0.474,"(0.405, 0.54)","(-0.075, 0.049)"
 pb,road class only,,,0.1,0.304,"(0.243, 0.364)","(-0.264, -0.11)"
 pb,HPMS traffic volume,,,0.1,0.266,"(0.202, 0.331)","(-0.31, -0.13)"
 pb,random (= length share),,,0.1,0.1,,
-pb,PSN (its tail length),,equal-length GBM ranking captures 0.433,0.08,0.259,"(0.2, 0.32)","(-0.261, -0.084)"
+pb,PSN (its tail length),,equal-length GBM ranking captures 0.427,0.077,0.256,"(0.195, 0.319)","(-0.256, -0.083)"
