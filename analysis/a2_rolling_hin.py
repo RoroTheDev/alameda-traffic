@@ -18,9 +18,9 @@ import numpy as np
 import pandas as pd
 
 import analysis.model as M
-from alameda_traffic.config import PROCESSED, RESTRICTED
+from alameda_traffic.config import PROCESSED
 from analysis.a2_top import ci, cluster_sum
-from analysis.network_test import period_sum, rank_until
+from analysis.network_test import load_flags, period_sum, rank_until
 
 log = logging.getLogger("analysis.a2_rolling_hin")
 WINDOWS = [((2016, 2020), (2021, 2023)), ((2017, 2021), (2022, 2024)), ((2018, 2022), (2023, 2025))]
@@ -63,7 +63,7 @@ def main():
     n_cl = cl.max() + 1
     rng = np.random.default_rng(SEED)
     CNT = np.vstack([np.bincount(rng.integers(0, n_cl, n_cl), minlength=n_cl) for _ in range(DRAWS)]).astype(np.float32)
-    hin = pd.read_parquet(RESTRICTED / "analysis" / "segment_networks.parquet").set_index("segment_id").reindex(ids).HIN_2024.fillna(False).values.astype(bool)
+    hin = load_flags().set_index("segment_id").reindex(ids).HIN_2024.fillna(False).values.astype(bool)
     target = L[hin].sum()
     log.info("official HIN flagged length %.0f mi (%.1f%%)", target / 1609.344, 100 * target / L.sum())
 

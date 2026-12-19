@@ -15,8 +15,8 @@ import numpy as np
 import pandas as pd
 
 import analysis.model as M
-from alameda_traffic.config import RESTRICTED
 from analysis.a2_top import ci, cluster_sum, clusters
+from analysis.network_test import load_flags
 
 log = logging.getLogger("analysis.a2_tail")
 DRAWS, SEED = 2000, 0
@@ -37,7 +37,7 @@ def main():
     allm = np.ones(n, bool)
     pred, sev, alpha = M.run_experiment(s, "temporal", [(allm, allm)])
     res, store = M.evaluate(s, pred, sev, alpha, "temporal")
-    net = pd.read_parquet(RESTRICTED / "analysis" / "segment_networks.parquet").set_index("segment_id").reindex(s.segment_id)
+    net = load_flags().set_index("segment_id").reindex(s.segment_id)
     psn = net.PSN_2024.fillna(False).values.astype(bool)
 
     tail = s.ksi_tr.values == 0

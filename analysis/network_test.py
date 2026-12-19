@@ -41,6 +41,15 @@ OUTCOMES = {  # label -> (segment_year column(s), description)
 }
 
 
+def flags_path(tol: float = 20.0):
+    """Per-segment flags, one file per tolerance. (Until 2026-12-18 every run overwrote one untagged file; see docs/CORRECTION_2026-12-18.md.)"""
+    return RESTRICTED / "analysis" / f"segment_networks_tol{int(tol)}m.parquet"
+
+
+def load_flags(tol: float = 20.0) -> pd.DataFrame:
+    return pd.read_parquet(flags_path(tol))
+
+
 def flag_on(seg: gpd.GeoDataFrame, net: gpd.GeoDataFrame, tol: float, min_share: float = 0.5) -> np.ndarray:
     buf = shapely.union_all(net.to_crs(PROJ).geometry.buffer(tol).values)
     tree = shapely.STRtree(seg.geometry.values)
@@ -93,7 +102,7 @@ def main():
     flags["HIN and PSN"] = flags["HIN 2024"] & flags["PSN 2024"]
     out_dir(RESTRICTED, "analysis")
     pd.DataFrame({"segment_id": seg.segment_id.values, **{k.replace(" ", "_"): v for k, v in flags.items()}}).to_parquet(
-        RESTRICTED / "analysis" / "segment_networks.parquet", index=False)
+        flags_path(args.tol), index=False)
 
     L = seg.length_m.values
     total_len = L.sum()

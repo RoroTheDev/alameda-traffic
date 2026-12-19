@@ -32,7 +32,8 @@ import pandas as pd
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
 
-from alameda_traffic.config import PROCESSED, REPO_ROOT, RESTRICTED
+from alameda_traffic.config import PROCESSED, REPO_ROOT
+from analysis.network_test import load_flags
 
 log = logging.getLogger("analysis.psn_unseen")
 RESULTS = REPO_ROOT / "analysis" / "results"
@@ -44,7 +45,7 @@ ARTERIAL = ["primary", "secondary", "tertiary", "trunk"]
 def load() -> pd.DataFrame:
     A = PROCESSED / "analysis"
     seg = pd.read_parquet(A / "segments.parquet").drop(columns="geometry", errors="ignore")
-    net = pd.read_parquet(RESTRICTED / "analysis" / "segment_networks.parquet")[["segment_id", "PSN_2024"]]
+    net = load_flags()[["segment_id", "PSN_2024"]]
     pan = pd.read_parquet(A / "segment_year.parquet")
 
     def per(cols, yrs, name):

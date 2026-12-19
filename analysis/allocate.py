@@ -31,6 +31,7 @@ Alameda CTC's HIN/PSN lines are restricted, so only summary statistics are writt
 from __future__ import annotations
 
 import logging
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -38,8 +39,9 @@ import scipy.sparse as sp
 import analysis.sm_compat as sm  # was statsmodels.api; see sm_compat.py
 from scipy.optimize import Bounds, LinearConstraint, milp
 
-from alameda_traffic.config import PROCESSED, REPO_ROOT, RESTRICTED
+from alameda_traffic.config import PROCESSED, REPO_ROOT
 from analysis.model import TR_Y, TE_Y, eb_rate, fit_glm, load, matrix, nb_alpha
+from analysis.network_test import load_flags
 
 log = logging.getLogger("analysis.allocate")
 RESULTS = REPO_ROOT / "analysis" / "results"
@@ -105,9 +107,22 @@ def solve(c: pd.DataFrame, budget: float, objective: str, epc: np.ndarray | None
         A.append(sp.csr_matrix(((epc_share - epc[c.row.values].astype(float)) * c.cost.values)[None, :]))
         lo.append(-np.inf)
         hi.append(0.0)
-    res = milp(c=-val, constraints=LinearConstraint(sp.vstack(A).tocsr(), lo, hi), integrality=np.ones(n), bounds=Bounds(0, 1),
-               options={"time_limit": 120, "mip_rel_gap": 1e-4})
-    return np.round(res.x).astype(bool) if res.x is not None else np.zeros(n, bool)
+    for limit in (120, 600, 1800):      # seconds; until 2026-12-18 a solve with no plan after 120 s silently returned "fund nothing"
+        res = milp(c=-val, constraints=LinearConstraint(sp.vstack(A).tocsr(), lo, hi), integrality=np.ones(n), bounds=Bounds(0, 1),
+                   options={"time_limit": limit, "mip_rel_gap": 1e-4})
+        if res.x is not None:
+            if res.status != 0:
+                log.warning("budget %.0fM: stopped at %ss with a feasible plan, gap %.5f", budget / 1e6, limit, res.mip_gap)
+            return np.round(res.x).astype(bool)
+        log.warning("budget %.0fM: no plan within %ss (%s); retrying", budget / 1e6, limit, res.message)
+    raise RuntimeError(f"knapsack found no plan at budget {budget:,.0f}")
+
+
+def solve_many(jobs: dict, workers: int = 6) -> dict:
+    """{name: (candidates, budget, objective[, epc, share])} solved in separate processes; same answers as calling solve in a loop."""
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        futures = {k: ex.submit(solve, *a) for k, a in jobs.items()}
+        return {k: f.result() for k, f in futures.items()}
 
 
 def greedy(c: pd.DataFrame, order: np.ndarray, budget: float) -> np.ndarray:
@@ -163,9 +178,22 @@ def main():
             "pb_ksi": s.pbksi_te.values / TE_Y, "pb_other": (s.pb_te.values - s.pbksi_te.values).clip(min=0) / TE_Y}
     real["all_other"] = (s.inj_te.values - s.ksi_te.values).clip(min=0) / TE_Y
 
-    net = pd.read_parquet(RESTRICTED / "analysis" / "segment_networks.parquet").set_index("segment_id").reindex(s.segment_id)
+    net = load_flags().set_index("segment_id").reindex(s.segment_id)
     epc = s.epc_i.values.astype(bool)
     rng = np.random.default_rng(0)
+
+    jobs = {}
+    for scale in COST_SCALES:
+        ce, ch = candidates(s, elig, eb_exp, scale), candidates(s, elig, hist_exp, scale)
+        for B in BUDGETS:
+            jobs[scale, B, "eb"] = (ce, B, "ksi_avoided")
+            jobs[scale, B, "eb$"] = (ce, B, "dollar_benefit")
+            jobs[scale, B, "equity"] = (ce, B, "ksi_avoided", epc, 0.5)
+            jobs[scale, B, "raw"] = (ch, B, "ksi_avoided")
+            for nm, f in (("hin", net.HIN_2024), ("psn", net.PSN_2024)):
+                jobs[scale, B, nm] = (ce[f.values[ce.row.values].astype(bool)].reset_index(drop=True), B, "ksi_avoided")
+    plan = solve_many(jobs)
+    log.info("%d knapsacks solved", len(plan))
 
     rows = []
     for scale in COST_SCALES:
@@ -175,19 +203,19 @@ def main():
         on_hin, on_psn = net.HIN_2024.values[ce.row.values], net.PSN_2024.values[ce.row.values]
         for B in BUDGETS:
             strat = {}
-            strat["optimised: model (EB)"] = solve(ce, B, "ksi_avoided")
-            strat["optimised: model (EB), $ benefit"] = solve(ce, B, "dollar_benefit")
-            strat["optimised: model (EB), >=50% to equity areas"] = solve(ce, B, "ksi_avoided", epc, 0.5)
-            strat["optimised: raw past crashes"] = solve(ch, B, "ksi_avoided")
+            strat["optimised: model (EB)"] = plan[scale, B, "eb"]
+            strat["optimised: model (EB), $ benefit"] = plan[scale, B, "eb$"]
+            strat["optimised: model (EB), >=50% to equity areas"] = plan[scale, B, "equity"]
+            strat["optimised: raw past crashes"] = plan[scale, B, "raw"]
             hist_ksi = ch.ksi_avoided.values
             strat["worst-first by past KSI"] = greedy(ce, np.lexsort((ce.cost.values, -hist_ksi)), B)
             for nm, flag in (("HIN-first (random within)", on_hin), ("PSN-first (random within)", on_psn)):
                 vals = [score(ce, greedy(ce, np.lexsort((rng.random(len(ce)), ~flag.astype(bool))), B), real) for _ in range(40)]
                 rows.append({"cost_scale": scale, "budget": B, "strategy": nm,
                              **{k: float(np.nanmean([v[k] for v in vals])) for k in vals[0]}})
-            for nm, flag in (("optimised within HIN only", on_hin), ("optimised within PSN only", on_psn)):
+            for nm, flag, k in (("optimised within HIN only", on_hin, "hin"), ("optimised within PSN only", on_psn, "psn")):
                 sub = ce[flag.astype(bool)].reset_index(drop=True)      # same optimiser, but only streets on the network
-                rows.append({"cost_scale": scale, "budget": B, "strategy": nm, **score(sub, solve(sub, B, "ksi_avoided"), real)})
+                rows.append({"cost_scale": scale, "budget": B, "strategy": nm, **score(sub, plan[scale, B, k], real)})
             vals = [score(ce, greedy(ce, rng.permutation(len(ce)), B), real) for _ in range(40)]
             rows.append({"cost_scale": scale, "budget": B, "strategy": "random eligible",
                          **{k: float(np.nanmean([v[k] for v in vals])) for k in vals[0]}})
@@ -213,7 +241,7 @@ def main():
     print("\nTreatment mix of the optimised-model solution (base cost):")
     for B in BUDGETS:
         c = candidates(s, elig, eb_exp, 1.0)
-        ch = solve(c, B, "ksi_avoided")
+        ch = plan[1.0, B, "eb"]
         print(f"  ${B / 1e6:.0f}M:", c[ch].t.value_counts().to_dict(), "| eligible options", c.groupby("t").size().to_dict() if B == BUDGETS[0] else "")
     print("\nCost sensitivity (optimised model, realised KSI avoided per year):")
     print(res[res.strategy == "optimised: model (EB)"].pivot(index="budget", columns="cost_scale", values="realized_ksi_avoided_per_yr").round(3).to_string())

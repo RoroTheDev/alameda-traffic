@@ -17,11 +17,12 @@ import logging
 
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
+import analysis.sm_compat as sm  # was statsmodels.api; see sm_compat.py
 
-from alameda_traffic.config import RESTRICTED, REPO_ROOT
-from analysis.allocate import (BUDGETS, TREATMENTS, candidates, eligibility, expected, greedy, solve)
+from alameda_traffic.config import REPO_ROOT
+from analysis.allocate import (BUDGETS, TREATMENTS, candidates, eligibility, expected, greedy, solve_many)
 from analysis.model import TE_Y, TR_Y, eb_rate, fit_glm, load, matrix, nb_alpha
+from analysis.network_test import load_flags
 
 log = logging.getLogger("analysis.allocate_bootstrap")
 RESULTS = REPO_ROOT / "analysis" / "results"
@@ -44,7 +45,7 @@ def main():
     eb_exp = expected(s, "eb", tr["ksi"], tr["inj"], tr["pb"])
     hist_exp = expected(s, "hist", s.ksi_tr.values / TR_Y, s.inj_tr.values / TR_Y, s.pb_tr.values / TR_Y)
     real = {"all_ksi": s.ksi_te.values / TE_Y, "pb_ksi": s.pbksi_te.values / TE_Y}
-    net = pd.read_parquet(RESTRICTED / "analysis" / "segment_networks.parquet").set_index("segment_id").reindex(s.segment_id)
+    net = load_flags().set_index("segment_id").reindex(s.segment_id)
     epc = s.epc_i.values.astype(bool)
     rng = np.random.default_rng(0)
 
@@ -66,17 +67,23 @@ def main():
         return cnt[cl_of_cand].astype(float)
 
     W = np.vstack([draw_weights() for _ in range(DRAWS)])            # draws x candidates
+    jobs = {}
+    for B in BUDGETS:
+        jobs[B, "eb"], jobs[B, "equity"] = (ce, B, "ksi_avoided"), (ce, B, "ksi_avoided", epc, 0.5)
+        jobs[B, "raw"] = (ch, B, "ksi_avoided")
+        jobs[B, "hin"], jobs[B, "psn"] = ((ce[f].reset_index(drop=True), B, "ksi_avoided") for f in (on_hin, on_psn))
+    plan = solve_many(jobs)
+    log.info("%d knapsacks solved", len(plan))
     rows, paired = [], []
     for B in BUDGETS:
         sel = {}                                                       # strategy -> selection frequency per candidate
-        sel["optimised: model (EB)"] = solve(ce, B, "ksi_avoided").astype(float)
-        sel["optimised: model (EB), >=50% to equity areas"] = solve(ce, B, "ksi_avoided", epc, 0.5).astype(float)
-        sel["optimised: raw past crashes"] = solve(ch, B, "ksi_avoided").astype(float)
+        sel["optimised: model (EB)"] = plan[B, "eb"].astype(float)
+        sel["optimised: model (EB), >=50% to equity areas"] = plan[B, "equity"].astype(float)
+        sel["optimised: raw past crashes"] = plan[B, "raw"].astype(float)
         sel["worst-first by past KSI"] = greedy(ce, np.lexsort((ce.cost.values, -ch.ksi_avoided.values)), B).astype(float)
-        for nm, flag in (("optimised within HIN only", on_hin), ("optimised within PSN only", on_psn)):
+        for nm, flag, k in (("optimised within HIN only", on_hin, "hin"), ("optimised within PSN only", on_psn, "psn")):
             x = np.zeros(len(ce))
-            sub = ce[flag].reset_index(drop=True)
-            x[np.flatnonzero(flag)[solve(sub, B, "ksi_avoided")]] = 1.0
+            x[np.flatnonzero(flag)[plan[B, k]]] = 1.0
             sel[nm] = x
         for nm, flag in (("HIN-first (random within)", on_hin), ("PSN-first (random within)", on_psn)):
             sel[nm] = np.mean([greedy(ce, np.lexsort((rng.random(len(ce)), ~flag)), B) for _ in range(40)], axis=0)
