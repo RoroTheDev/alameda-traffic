@@ -17,3 +17,13 @@ high rate and a very cheap fix. Part of "raw history over-promises" could come f
 
 **Prediction:** small changes. Raw-history plans still deliver less than 75% of what they promise at every budget, EB plans above 80%, and EB still
 beats raw history at the top 5% under (b) and (c). If not, the main text says so and the claim is cut back.
+
+## Result (2026-12-18, after the design above was committed in 2b5c028)
+- **Plans: prediction held.** With segments under 100 m not eligible, raw-history plans deliver 0.40, 0.54, 0.56 and 0.63 of what they promise
+  at $1M, $5M, $15M and $50M (all segments: 0.41, 0.53, 0.55, 0.62); EB plans 0.91, 0.98, 0.98 and 0.97. EB / raw-history delivered KSI: 1.23, 1.04,
+  1.25, 1.32. The all-segments rows reproduce Addendum 2 T1.
+- **Screening: prediction failed for variant (b).** EB (GLM + city) captures 34.3% of 2023-25 KSI in the top 5% of length. Raw KSI history captures 28.0%
+  ranked per mile (EB +6.3 points, 2.9 to 9.8) but **35.5% ranked by count** (EB -1.1, -4.4 to +2.1). Leaving out segments under 100 m changes little (+6.5, 3.0 to 10.0).
+- **What it means:** the advantage of EB over raw history in the top 5% is an advantage over a *per-mile* ranking. By count, many segments tie at one KSI
+  crash and the tie is broken by all injury crashes, so the count ranking also uses the denser injury record. The earlier statement "EB catches
+  7.6 points more of later KSI than raw history" is cut back to say this wherever it appears.

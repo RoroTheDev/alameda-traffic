@@ -1,0 +1,12 @@
+part,variant,raw_history,eb,eb_vs_raw,eb_vs_raw_ci,budget,raw_history_ci,eb_ci
+screening top 5%,history per mile,0.28,0.343,0.063,"(0.029, 0.098)",,,
+screening top 5%,history by count,0.355,0.343,-0.011,"(-0.044, 0.021)",,,
+screening top 5%,"per mile, segments under 100 m left out",0.274,0.339,0.065,"(0.03, 0.1)",,,
+plans,all segments (as Addendum 2),0.41,0.937,1.218,"(0.942, 1.65)",1000000.0,"(0.291, 0.529)","(0.724, 1.145)"
+plans,all segments (as Addendum 2),0.528,0.984,1.047,"(0.922, 1.173)",5000000.0,"(0.448, 0.612)","(0.836, 1.137)"
+plans,all segments (as Addendum 2),0.547,0.976,1.26,"(1.137, 1.406)",15000000.0,"(0.475, 0.618)","(0.87, 1.08)"
+plans,all segments (as Addendum 2),0.618,0.974,1.319,"(1.228, 1.432)",50000000.0,"(0.559, 0.679)","(0.899, 1.055)"
+plans,segments under 100 m not eligible,0.403,0.91,1.226,"(0.932, 1.686)",1000000.0,"(0.287, 0.525)","(0.701, 1.119)"
+plans,segments under 100 m not eligible,0.536,0.98,1.035,"(0.907, 1.165)",5000000.0,"(0.455, 0.623)","(0.831, 1.136)"
+plans,segments under 100 m not eligible,0.558,0.975,1.245,"(1.12, 1.39)",15000000.0,"(0.486, 0.628)","(0.869, 1.08)"
+plans,segments under 100 m not eligible,0.628,0.971,1.318,"(1.226, 1.428)",50000000.0,"(0.567, 0.691)","(0.894, 1.052)"
