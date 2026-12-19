@@ -34,7 +34,8 @@ dollar-valued plan lands between the two.
 2. **It also screens better.** All-injury history captures 39.9% of 2023-25 KSI in the top 5% of length against 34.3% for EB (+5.5 points, 2.0 to 9.0) and 56.8% against 51.1% at 10%.
 3. **EB keeps its promises better, but less perfectly than the 2022 split alone suggested.** Delivered / promised over the three splits: EB 0.78 to 0.98 (one interval,
    $5M in the 2020 split, is below 1: 0.61 to 0.96); all-injury 0.74 to 0.94; raw KSI 0.36 to 0.62.
-4. **Against California's own way of valuing crashes** (all injuries, in dollars) EB gains 3% to 12% at $50M, nothing clear at $15M, and is behind or level at $1M and $5M.
+4. **Against California's own way of valuing crashes** (all injuries, in dollars) EB gains 3% to 12% at $50M (the last interval includes 1), shows
+   no clear difference at $1M and $15M, and is behind at $5M in the 2020 split (0.83, 0.66 to 0.97).
 
 ## What this changes
 - H2a stands as registered, but "raw history" there means **KSI-only** history. It must be described that way everywhere.
