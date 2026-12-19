@@ -3,6 +3,7 @@
 data/raw/
 data/processed/
 data/restricted/
+data/sf/
 data/manual/*
 !data/manual/README.md
 !data/manual/templates/
