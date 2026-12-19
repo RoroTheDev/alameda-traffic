@@ -69,3 +69,13 @@ the constant is 14%, 9% and 7% too high. It is in every budget analysis, includi
 - **Check:** `python -m analysis.a5_eb_all_injuries --train-share` repeats the four plans, three splits and four budgets with the training-years share. The registered run is not replaced; the
   registered comparisons are shown beside it.
 - **Expectation:** no plan comparison moves by more than about 5%, and every conclusion about which plan is ahead at $15M and $50M stays.
+
+## Result of the check (2026-12-18, `analysis/results/a5_plans_train_share.csv`)
+- **The conclusions hold.** At $15M and $50M every ratio between plans moves by less than 2%. The registered comparisons (EB / raw KSI) go from 1.49, 1.63, 1.29, 1.42 to
+  1.52, 1.62, 1.29, 1.43. EB on all injuries still beats the raw KSI plan in all twelve cases, with every interval above 1.
+- **The 5% expectation failed at small budgets.** In the 2020 split at $1M the three better plans gain 3% to 14% over raw KSI, and EB / raw KSI at $5M goes from 1.08 to 1.14. No plan falls
+  behind one it was clearly ahead of; pairs that were level stay level.
+- **Two statements get softer.** (1) EB on KSI crashes delivers 0.83 to 0.98 of its promise with every interval including 1, so its one clear shortfall ($5M, 2020 split) depends on the
+  constant, and EB on all injuries (0.90 to 1.12) is not the only plan without one. (2) EB on all injuries is ahead of the raw all-injury plan at $15M by 2% to 6%, and in the 2022 split the interval
+  now includes 1.
+- The main tables keep the registered constant, with this check reported beside them.
